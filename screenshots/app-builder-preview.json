@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Side Quest",
+      "hasCanvas": false,
+      "bodyTextLen": 463,
+      "bodyTextHash": "1b5e666914191e16cc137c21c6a940fd7699f03319eb758f3c0da5b75fc46c33",
+      "bodyTextPrefix": "CALLSIGN CoachRufus Level 1 0/100 xp 0 coins 0 Damage Boost More",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Side Quest",
+      "hasCanvas": false,
+      "bodyTextLen": 463,
+      "bodyTextHash": "1b5e666914191e16cc137c21c6a940fd7699f03319eb758f3c0da5b75fc46c33",
+      "bodyTextPrefix": "CALLSIGN CoachRufus Level 1 0/100 xp 0 coins 0 Damage Boost More",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

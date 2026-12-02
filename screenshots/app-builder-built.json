@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Side Quest",
+      "hasCanvas": false,
+      "bodyTextLen": 10,
+      "bodyTextHash": "1bd6e00fbaaa943abd954d3f0d78676e4ed85a445ff132b50148f00d0899735d",
+      "bodyTextPrefix": "Side Quest",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Side Quest",
+      "hasCanvas": false,
+      "bodyTextLen": 10,
+      "bodyTextHash": "1bd6e00fbaaa943abd954d3f0d78676e4ed85a445ff132b50148f00d0899735d",
+      "bodyTextPrefix": "Side Quest",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text collapsed (463 -> 10 chars)",
+    "mobile: body text collapsed (463 -> 10 chars)"
+  ]
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Side Quest app icon source. Full-bleed square (iOS rounds the corners itself). Flat cartoon style: bold dark outline, 2-tone fills, no text. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#36B8F5"/>
+      <stop offset="1" stop-color="#2346C9"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E7"/>
+      <stop offset="1" stop-color="#F6E3B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- map trail: dashed path to an X -->
+  <path d="M40 470 C 110 430, 70 360, 130 330" fill="none" stroke="#BFE9FF" stroke-opacity="0.55" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <path d="M372 88 C 420 70, 440 100, 452 60" fill="none" stroke="#BFE9FF" stroke-opacity="0.55" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <g stroke="#FFD34D" stroke-width="14" stroke-linecap="round">
+    <line x1="430" y1="400" x2="466" y2="436"/>
+    <line x1="466" y1="400" x2="430" y2="436"/>
+  </g>
+  <g transform="translate(256 256) scale(1.12) translate(-256 -262)">
+  <!-- soft ground shadow -->
+  <ellipse cx="262" cy="410" rx="140" ry="22" fill="#14287A" opacity="0.35"/>
+  <!-- compass body -->
+  <circle cx="256" cy="250" r="160" fill="#14213D"/>
+  <circle cx="256" cy="250" r="142" fill="#FFC531"/>
+  <path d="M256 108 a142 142 0 0 1 0 284 a142 142 0 0 0 0 -284z" fill="#F2A516"/>
+  <circle cx="256" cy="250" r="116" fill="url(#face)" stroke="#14213D" stroke-width="10"/>
+  <!-- cardinal ticks -->
+  <g fill="#14213D">
+    <path d="M256 144 l11 22 h-22z"/>
+    <path d="M256 356 l11 -22 h-22z"/>
+    <path d="M150 250 l22 -11 v22z"/>
+    <path d="M362 250 l-22 -11 v22z"/>
+  </g>
+  <!-- needle (points up-right, toward the quest) -->
+  <g transform="rotate(40 256 250)">
+    <path d="M256 150 L292 250 L256 250 Z" fill="#FF5A36"/>
+    <path d="M256 150 L220 250 L256 250 Z" fill="#FF8A5C"/>
+    <path d="M256 350 L292 250 L256 250 Z" fill="#B9C6DA"/>
+    <path d="M256 350 L220 250 L256 250 Z" fill="#DCE4F0"/>
+    <path d="M256 150 L292 250 L256 350 L220 250 Z" fill="none" stroke="#14213D" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <circle cx="256" cy="250" r="20" fill="#FFC531" stroke="#14213D" stroke-width="9"/>
+  <!-- top loop -->
+  <rect x="232" y="70" width="48" height="34" rx="12" fill="#FFC531" stroke="#14213D" stroke-width="10"/>
+  <!-- highlight -->
+  <path d="M168 190 A100 100 0 0 1 230 150" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

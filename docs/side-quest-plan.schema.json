@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://side-quest.local/schema/sq-plan-1.json",
+  "title": "Side Quest lesson plan (sq-plan/1)",
+  "description": "One topic = one world. world > units (regions) > levels > cards + checks (3+ versions each), plus one boss per unit. Written by Gandalf, read by the Side Quest app. Structural rules live here; cross-reference rules (unique ids, answer ranges, source ids) are enforced by tools/validate-plan.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "plan_id", "plan_version", "kind", "title", "tagline", "author", "created_at", "theme", "story", "sources", "units"],
+  "properties": {
+    "schema": { "const": "sq-plan/1" },
+    "plan_id": { "$ref": "#/definitions/slug" },
+    "plan_version": { "type": "integer", "minimum": 1, "maximum": 999 },
+    "kind": { "enum": ["world", "review"] },
+    "parent_plan_id": { "$ref": "#/definitions/slug" },
+    "title": { "$ref": "#/definitions/short", "maxLength": 40 },
+    "tagline": { "type": "string", "minLength": 1, "maxLength": 90 },
+    "author": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$", "default": "en-US" },
+    "difficulty": { "enum": ["intro", "intermediate", "advanced"], "default": "intro" },
+    "est_minutes": { "type": "integer", "minimum": 5, "maximum": 600 },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "intervals_days": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 365 }, "minItems": 1, "maxItems": 4, "default": [7, 21] } }
+    },
+    "theme": {
+      "type": "object", "additionalProperties": false,
+      "required": ["biome", "accent", "emblem", "enemy_names"],
+      "properties": {
+        "biome": { "enum": ["forge", "forest", "ocean", "desert", "tundra", "sky", "city", "space", "ruins", "volcano", "lab", "stadium"] },
+        "accent": { "enum": ["ember", "teal", "violet", "gold", "lime", "sky", "rose"] },
+        "emblem": { "$ref": "#/definitions/icon" },
+        "enemy_names": { "type": "array", "minItems": 3, "maxItems": 6, "uniqueItems": true, "items": { "$ref": "#/definitions/short", "maxLength": 24 } }
+      }
+    },
+    "story": {
+      "type": "object", "additionalProperties": false, "required": ["intro", "outro"],
+      "properties": { "intro": { "$ref": "#/definitions/text", "maxLength": 280 }, "outro": { "$ref": "#/definitions/text", "maxLength": 280 } }
+    },
+    "sources": {
+      "type": "array", "minItems": 1, "maxItems": 40,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source_id", "title", "publisher", "url", "accessed"],
+        "properties": {
+          "source_id": { "$ref": "#/definitions/id" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "publisher": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://", "maxLength": 300 },
+          "accessed": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "units": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/unit" } }
+  },
+  "if": { "properties": { "kind": { "const": "review" } } },
+  "then": { "required": ["parent_plan_id"] },
+  "definitions": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "minLength": 2, "maxLength": 60 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,47}$" },
+    "short": { "type": "string", "minLength": 1, "pattern": "^[^<>]*$" },
+    "text": { "type": "string", "minLength": 1, "pattern": "^[^<>]*$" },
+    "source_ids": { "type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": { "$ref": "#/definitions/id" } },
+    "mode": { "enum": ["drop_zone", "boss_raid", "pickem", "idle_base", "hold_the_line", "card_battle", "escape_room", "block_blast"] },
+    "icon": { "enum": ["gear", "flame", "bolt", "drop", "wind", "leaf", "atom", "planet", "globe", "book", "scroll", "crown", "sword", "shield", "compass", "map", "flask", "brain", "heart", "coin", "chart", "clock", "anchor", "mountain", "wave", "key", "piston", "spark"] },
+    "unit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["unit_id", "title", "region_name", "story_beat", "levels", "boss"],
+      "properties": {
+        "unit_id": { "$ref": "#/definitions/id" },
+        "title": { "$ref": "#/definitions/short", "maxLength": 40 },
+        "region_name": { "$ref": "#/definitions/short", "maxLength": 32 },
+        "story_beat": { "$ref": "#/definitions/text", "maxLength": 200 },
+        "levels": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "$ref": "#/definitions/level" } },
+        "boss": { "$ref": "#/definitions/boss" }
+      }
+    },
+    "level": {
+      "type": "object", "additionalProperties": false,
+      "required": ["level_id", "title", "objective", "cards", "checks"],
+      "properties": {
+        "level_id": { "$ref": "#/definitions/id" },
+        "title": { "$ref": "#/definitions/short", "maxLength": 40 },
+        "objective": { "$ref": "#/definitions/text", "maxLength": 120 },
+        "mode_hints": { "type": "array", "uniqueItems": true, "maxItems": 4, "items": { "$ref": "#/definitions/mode" } },
+        "cards": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/definitions/card" } },
+        "checks": { "type": "array", "minItems": 3, "maxItems": 10, "items": { "$ref": "#/definitions/check" } }
+      }
+    },
+    "card": {
+      "type": "object", "additionalProperties": false,
+      "required": ["card_id", "title", "body", "visual", "source_ids"],
+      "properties": {
+        "card_id": { "$ref": "#/definitions/id" },
+        "title": { "$ref": "#/definitions/short", "maxLength": 40 },
+        "body": { "$ref": "#/definitions/text", "maxLength": 320 },
+        "visual": { "$ref": "#/definitions/visual" },
+        "source_ids": { "$ref": "#/definitions/source_ids" }
+      }
+    },
+    "visual": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type", "value", "label"],
+          "properties": { "type": { "const": "stat" }, "value": { "$ref": "#/definitions/short", "maxLength": 12 }, "label": { "$ref": "#/definitions/short", "maxLength": 40 } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "items"],
+          "properties": { "type": { "enum": ["steps", "cycle"] }, "items": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/definitions/short", "maxLength": 28 } } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "left", "right"],
+          "properties": { "type": { "const": "compare" }, "left": { "$ref": "#/definitions/side" }, "right": { "$ref": "#/definitions/side" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "center", "parts"],
+          "properties": { "type": { "const": "parts" }, "center": { "$ref": "#/definitions/short", "maxLength": 24 }, "parts": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/definitions/short", "maxLength": 24 } } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "events"],
+          "properties": { "type": { "const": "timeline" }, "events": { "type": "array", "minItems": 2, "maxItems": 5, "items": {
+            "type": "object", "additionalProperties": false, "required": ["when", "label"],
+            "properties": { "when": { "$ref": "#/definitions/short", "maxLength": 12 }, "label": { "$ref": "#/definitions/short", "maxLength": 32 } } } } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "icon", "caption"],
+          "properties": { "type": { "const": "emblem" }, "icon": { "$ref": "#/definitions/icon" }, "caption": { "$ref": "#/definitions/short", "maxLength": 40 } } }
+      ]
+    },
+    "side": {
+      "type": "object", "additionalProperties": false, "required": ["label", "points"],
+      "properties": { "label": { "$ref": "#/definitions/short", "maxLength": 20 }, "points": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "$ref": "#/definitions/short", "maxLength": 36 } } }
+    },
+    "check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["check_id", "concept", "difficulty", "card_ids", "versions"],
+      "properties": {
+        "check_id": { "$ref": "#/definitions/id" },
+        "concept": { "$ref": "#/definitions/short", "maxLength": 60 },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "card_ids": { "type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": { "$ref": "#/definitions/id" } },
+        "mode_hints": { "type": "array", "uniqueItems": true, "maxItems": 4, "items": { "$ref": "#/definitions/mode" } },
+        "versions": { "type": "array", "minItems": 3, "maxItems": 8, "items": { "$ref": "#/definitions/version" } }
+      }
+    },
+    "vbase": {
+      "type": "object",
+      "required": ["version_id", "type", "hint", "why", "source_ids"],
+      "properties": {
+        "version_id": { "$ref": "#/definitions/id" },
+        "hint": { "$ref": "#/definitions/text", "maxLength": 140 },
+        "why": { "$ref": "#/definitions/text", "maxLength": 240 },
+        "source_ids": { "$ref": "#/definitions/source_ids" }
+      }
+    },
+    "version": {
+      "allOf": [{ "$ref": "#/definitions/vbase" }],
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type", "prompt", "choices", "answer"],
+          "properties": { "version_id": {}, "hint": {}, "why": {}, "source_ids": {},
+            "type": { "const": "mc" }, "prompt": { "$ref": "#/definitions/text", "maxLength": 160 },
+            "choices": { "type": "array", "minItems": 3, "maxItems": 5, "uniqueItems": true, "items": { "$ref": "#/definitions/short", "maxLength": 80 } },
+            "answer": { "type": "integer", "minimum": 0, "maximum": 4 } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "statement", "answer"],
+          "properties": { "version_id": {}, "hint": {}, "why": {}, "source_ids": {},
+            "type": { "const": "tf" }, "statement": { "$ref": "#/definitions/text", "maxLength": 160 }, "answer": { "type": "boolean" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "prompt", "items_in_order"],
+          "properties": { "version_id": {}, "hint": {}, "why": {}, "source_ids": {},
+            "type": { "const": "order" }, "prompt": { "$ref": "#/definitions/text", "maxLength": 160 },
+            "items_in_order": { "type": "array", "minItems": 3, "maxItems": 6, "uniqueItems": true, "items": { "$ref": "#/definitions/short", "maxLength": 48 } } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "prompt", "pairs"],
+          "properties": { "version_id": {}, "hint": {}, "why": {}, "source_ids": {},
+            "type": { "const": "match" }, "prompt": { "$ref": "#/definitions/text", "maxLength": 160 },
+            "pairs": { "type": "array", "minItems": 3, "maxItems": 5, "items": {
+              "type": "object", "additionalProperties": false, "required": ["left", "right"],
+              "properties": { "left": { "$ref": "#/definitions/short", "maxLength": 32 }, "right": { "$ref": "#/definitions/short", "maxLength": 48 } } } } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "prompt", "answer", "bank"],
+          "properties": { "version_id": {}, "hint": {}, "why": {}, "source_ids": {},
+            "type": { "const": "fill" }, "prompt": { "$ref": "#/definitions/text", "maxLength": 160, "pattern": "^[^<>]*___[^<>]*$" },
+            "answer": { "$ref": "#/definitions/short", "maxLength": 32 },
+            "accept": { "type": "array", "maxItems": 6, "items": { "$ref": "#/definitions/short", "maxLength": 32 } },
+            "bank": { "type": "array", "minItems": 3, "maxItems": 6, "uniqueItems": true, "items": { "$ref": "#/definitions/short", "maxLength": 32 } } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "prompt", "rubric", "model_answer"],
+          "properties": { "version_id": {}, "hint": {}, "why": {}, "source_ids": {},
+            "type": { "const": "explain" }, "prompt": { "$ref": "#/definitions/text", "maxLength": 200 },
+            "rubric": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/definitions/short", "maxLength": 120 } },
+            "model_answer": { "$ref": "#/definitions/text", "maxLength": 400 } } }
+      ]
+    },
+    "boss": {
+      "type": "object", "additionalProperties": false,
+      "required": ["boss_id", "name", "title", "intro_line", "defeat_line", "check_ids"],
+      "properties": {
+        "boss_id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/short", "maxLength": 32 },
+        "title": { "$ref": "#/definitions/short", "maxLength": 40 },
+        "intro_line": { "$ref": "#/definitions/text", "maxLength": 140 },
+        "defeat_line": { "$ref": "#/definitions/text", "maxLength": 140 },
+        "check_ids": { "type": "array", "minItems": 4, "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/definitions/id" } },
+        "checks": { "type": "array", "maxItems": 4, "items": { "$ref": "#/definitions/check" } }
+      }
+    }
+  }
+}

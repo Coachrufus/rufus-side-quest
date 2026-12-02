@@ -1,0 +1,2058 @@
+{
+  "schema": "sq-plan/1",
+  "plan_id": "how-engines-work",
+  "plan_version": 1,
+  "kind": "world",
+  "title": "How Engines Work",
+  "tagline": "Fire, pistons and a spinning crank: restart the Great Engine.",
+  "author": "Tony (sample for Gandalf)",
+  "created_at": "2026-11-23T09:00:00-06:00",
+  "language": "en-US",
+  "difficulty": "intro",
+  "est_minutes": 60,
+  "review": {
+    "intervals_days": [
+      7,
+      21
+    ]
+  },
+  "theme": {
+    "biome": "forge",
+    "accent": "ember",
+    "emblem": "piston",
+    "enemy_names": [
+      "Rust Gremlin",
+      "Sludge Slime",
+      "Knock Imp",
+      "Carbon Crawler"
+    ]
+  },
+  "story": {
+    "intro": "The Great Engine under Piston Peak has stalled, and the gremlins are moving in. Cross the Spark Plains, Four-Stroke Valley and the Diesel Docks, learn how it really works, and fire it back up.",
+    "outro": "The Great Engine roars back to life. You know every spark, squeeze and stroke. New regions are opening on the map."
+  },
+  "sources": [
+    {
+      "source_id": "wiki-ice",
+      "title": "Internal combustion engine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Internal_combustion_engine",
+      "accessed": "2026-11-23"
+    },
+    {
+      "source_id": "wiki-4stroke",
+      "title": "Four-stroke engine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Four-stroke_engine",
+      "accessed": "2026-11-23"
+    },
+    {
+      "source_id": "wiki-crank",
+      "title": "Crankshaft",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crankshaft",
+      "accessed": "2026-11-23"
+    },
+    {
+      "source_id": "wiki-cam",
+      "title": "Camshaft",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Camshaft",
+      "accessed": "2026-11-23"
+    },
+    {
+      "source_id": "wiki-diesel",
+      "title": "Diesel engine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Diesel_engine",
+      "accessed": "2026-11-23"
+    },
+    {
+      "source_id": "wiki-2stroke",
+      "title": "Two-stroke engine",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Two-stroke_engine",
+      "accessed": "2026-11-23"
+    },
+    {
+      "source_id": "wiki-afr",
+      "title": "Air-fuel ratio",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Air%E2%80%93fuel_ratio",
+      "accessed": "2026-11-23"
+    },
+    {
+      "source_id": "doe-energy",
+      "title": "Where the Energy Goes: Gasoline Vehicles",
+      "publisher": "U.S. DOE / EPA, fueleconomy.gov",
+      "url": "https://www.fueleconomy.gov/feg/atv.shtml",
+      "accessed": "2026-11-23"
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "u1",
+      "title": "The Spark",
+      "region_name": "Spark Plains",
+      "story_beat": "The Great Engine's fire has gone cold. Learn what fire inside a can really does before the gremlins chew through the crank.",
+      "levels": [
+        {
+          "level_id": "u1-l1",
+          "title": "Fire in a Can",
+          "objective": "Explain what makes an engine 'internal combustion' and why the air-fuel mix matters.",
+          "mode_hints": [
+            "drop_zone",
+            "pickem"
+          ],
+          "cards": [
+            {
+              "card_id": "u1-l1-c1",
+              "title": "Fire on the inside",
+              "body": "An internal combustion engine burns fuel with air inside a chamber that is part of the engine. The hot, high-pressure gas pushes directly on a part, usually a piston, and that push becomes motion.",
+              "visual": {
+                "type": "steps",
+                "items": [
+                  "Fuel + air",
+                  "Burn",
+                  "Hot gas pushes",
+                  "Motion"
+                ]
+              },
+              "source_ids": [
+                "wiki-ice"
+              ]
+            },
+            {
+              "card_id": "u1-l1-c2",
+              "title": "Inside vs outside",
+              "body": "A steam engine is external combustion: fire heats a separate fluid, like water, and the steam does the pushing. In an internal combustion engine, the burning gases themselves do the work.",
+              "visual": {
+                "type": "compare",
+                "left": {
+                  "label": "Internal",
+                  "points": [
+                    "Burns inside the cylinder",
+                    "Hot gas pushes piston"
+                  ]
+                },
+                "right": {
+                  "label": "External",
+                  "points": [
+                    "Fire heats a boiler",
+                    "Steam pushes piston"
+                  ]
+                }
+              },
+              "source_ids": [
+                "wiki-ice"
+              ]
+            },
+            {
+              "card_id": "u1-l1-c3",
+              "title": "The right mix",
+              "body": "Fuel needs air to burn. For gasoline, the chemically ideal mix is about 14.7 grams of air per gram of fuel. More fuel than that is called rich. More air is called lean.",
+              "visual": {
+                "type": "stat",
+                "value": "14.7 : 1",
+                "label": "air to gasoline, by mass"
+              },
+              "source_ids": [
+                "wiki-afr"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "u1-l1-k1",
+              "concept": "Where internal combustion happens",
+              "difficulty": 1,
+              "card_ids": [
+                "u1-l1-c1"
+              ],
+              "versions": [
+                {
+                  "version_id": "u1-l1-k1-v1",
+                  "type": "mc",
+                  "hint": "Think about the word 'internal'.",
+                  "why": "The fuel and air burn inside the engine's own combustion chamber, and the hot gas pushes the piston directly.",
+                  "source_ids": [
+                    "wiki-ice"
+                  ],
+                  "prompt": "In an internal combustion engine, where does the fuel burn?",
+                  "choices": [
+                    "In a separate boiler that heats water",
+                    "Inside a chamber that is part of the engine",
+                    "In the exhaust pipe",
+                    "In the fuel tank"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "version_id": "u1-l1-k1-v2",
+                  "type": "tf",
+                  "hint": "What does the pushing: the gas, or something it heats?",
+                  "why": "The expanding combustion gases apply force straight to the piston.",
+                  "source_ids": [
+                    "wiki-ice"
+                  ],
+                  "statement": "In an internal combustion engine, the hot gases from burning fuel push directly on parts like the piston.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u1-l1-k1-v3",
+                  "type": "fill",
+                  "hint": "Fuel stores energy in its molecules.",
+                  "why": "Burning releases the fuel's chemical energy, which the engine turns into kinetic energy.",
+                  "source_ids": [
+                    "wiki-ice"
+                  ],
+                  "prompt": "An internal combustion engine turns the ___ energy stored in fuel into motion.",
+                  "answer": "chemical",
+                  "bank": [
+                    "chemical",
+                    "nuclear",
+                    "solar",
+                    "magnetic"
+                  ]
+                },
+                {
+                  "version_id": "u1-l1-k1-v4",
+                  "type": "explain",
+                  "hint": "Compare it to a steam engine.",
+                  "why": "Internal means the combustion happens in the engine's working space.",
+                  "source_ids": [
+                    "wiki-ice"
+                  ],
+                  "prompt": "In your own words: why is a car engine called an 'internal' combustion engine?",
+                  "rubric": [
+                    "Fuel burns inside the engine's own chamber or cylinder",
+                    "The burning gases push directly on the piston"
+                  ],
+                  "model_answer": "Because the fuel burns inside the engine itself, in the cylinder, and the hot expanding gas pushes the piston directly. Nothing outside is heated first."
+                }
+              ]
+            },
+            {
+              "check_id": "u1-l1-k2",
+              "concept": "Internal vs external combustion",
+              "difficulty": 1,
+              "card_ids": [
+                "u1-l1-c2"
+              ],
+              "versions": [
+                {
+                  "version_id": "u1-l1-k2-v1",
+                  "type": "mc",
+                  "hint": "Which one heats water in a boiler first?",
+                  "why": "A steam engine burns fuel outside the cylinder to heat water; the steam does the work.",
+                  "source_ids": [
+                    "wiki-ice"
+                  ],
+                  "prompt": "Which of these is an external combustion engine?",
+                  "choices": [
+                    "Steam engine",
+                    "Gasoline car engine",
+                    "Diesel truck engine",
+                    "Chainsaw engine"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "version_id": "u1-l1-k2-v2",
+                  "type": "tf",
+                  "hint": "Where does a steam engine's fire burn?",
+                  "why": "Steam engines are external combustion: the fire heats a separate fluid.",
+                  "source_ids": [
+                    "wiki-ice"
+                  ],
+                  "statement": "A steam engine is an internal combustion engine.",
+                  "answer": false
+                },
+                {
+                  "version_id": "u1-l1-k2-v3",
+                  "type": "match",
+                  "hint": "Internal: the fire's own gas pushes. External: the fire heats something else.",
+                  "why": "In external engines the working fluid never mixes with combustion products; in internal ones it is the combustion gas.",
+                  "source_ids": [
+                    "wiki-ice"
+                  ],
+                  "prompt": "Match each engine to what does the pushing.",
+                  "pairs": [
+                    {
+                      "left": "Steam engine",
+                      "right": "Steam heated in a separate boiler"
+                    },
+                    {
+                      "left": "Car engine",
+                      "right": "The burning gases themselves"
+                    },
+                    {
+                      "left": "Steam engine's fire",
+                      "right": "Burns outside the cylinder"
+                    },
+                    {
+                      "left": "Car engine's fire",
+                      "right": "Burns inside the cylinder"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "check_id": "u1-l1-k3",
+              "concept": "Air-fuel ratio",
+              "difficulty": 2,
+              "card_ids": [
+                "u1-l1-c3"
+              ],
+              "versions": [
+                {
+                  "version_id": "u1-l1-k3-v1",
+                  "type": "mc",
+                  "hint": "It's a lot more air than fuel.",
+                  "why": "The stoichiometric air-fuel ratio for gasoline is about 14.7:1 by mass.",
+                  "source_ids": [
+                    "wiki-afr"
+                  ],
+                  "prompt": "About how many grams of air does it take to fully burn 1 gram of gasoline?",
+                  "choices": [
+                    "About 1",
+                    "About 2",
+                    "About 100",
+                    "About 14.7"
+                  ],
+                  "answer": 3
+                },
+                {
+                  "version_id": "u1-l1-k3-v2",
+                  "type": "tf",
+                  "hint": "Rich = extra of the expensive stuff.",
+                  "why": "Ratios with excess fuel (lower than stoichiometric) are called rich.",
+                  "source_ids": [
+                    "wiki-afr"
+                  ],
+                  "statement": "A 'rich' mixture has more fuel than the chemically ideal air-fuel mix.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u1-l1-k3-v3",
+                  "type": "fill",
+                  "hint": "The opposite of rich.",
+                  "why": "Ratios higher than stoichiometric, with air in excess, are called lean.",
+                  "source_ids": [
+                    "wiki-afr"
+                  ],
+                  "prompt": "A mixture with extra air beyond the ideal ratio is called ___.",
+                  "answer": "lean",
+                  "bank": [
+                    "lean",
+                    "rich",
+                    "stoich",
+                    "dry"
+                  ]
+                },
+                {
+                  "version_id": "u1-l1-k3-v4",
+                  "type": "tf",
+                  "hint": "Lean means less of something.",
+                  "why": "Lean mixtures have excess air, not excess fuel.",
+                  "source_ids": [
+                    "wiki-afr"
+                  ],
+                  "statement": "A 'lean' mixture has more fuel than the ideal mix.",
+                  "answer": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level_id": "u1-l2",
+          "title": "Pistons to Spin",
+          "objective": "Follow the push from the piston to a spinning crankshaft.",
+          "mode_hints": [
+            "hold_the_line",
+            "drop_zone"
+          ],
+          "cards": [
+            {
+              "card_id": "u1-l2-c1",
+              "title": "Straight line to spin",
+              "body": "Pistons slide up and down in their cylinders. Connecting rods link each piston to the crankshaft, which turns that back-and-forth motion into rotation.",
+              "visual": {
+                "type": "parts",
+                "center": "Crankshaft",
+                "parts": [
+                  "Piston",
+                  "Connecting rod",
+                  "Crankpin",
+                  "Flywheel"
+                ]
+              },
+              "source_ids": [
+                "wiki-crank"
+              ]
+            },
+            {
+              "card_id": "u1-l2-c2",
+              "title": "The flywheel",
+              "body": "A heavy flywheel bolted to one end of the crankshaft smooths out the pulses of power and cuts vibration.",
+              "visual": {
+                "type": "emblem",
+                "icon": "gear",
+                "caption": "Smooths power between firings"
+              },
+              "source_ids": [
+                "wiki-crank"
+              ]
+            },
+            {
+              "card_id": "u1-l2-c3",
+              "title": "Stroke length",
+              "body": "A stroke is one full trip of the piston along the cylinder. Its length is set by the distance from the crankshaft's center to its crankpins.",
+              "visual": {
+                "type": "stat",
+                "value": "1 stroke",
+                "label": "one full piston trip, up or down"
+              },
+              "source_ids": [
+                "wiki-4stroke",
+                "wiki-crank"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "u1-l2-k1",
+              "concept": "Crankshaft converts motion",
+              "difficulty": 1,
+              "card_ids": [
+                "u1-l2-c1"
+              ],
+              "versions": [
+                {
+                  "version_id": "u1-l2-k1-v1",
+                  "type": "mc",
+                  "hint": "'Crank' as in turning a handle.",
+                  "why": "The crankshaft converts reciprocating (back-and-forth) motion into rotational motion.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "prompt": "What is the crankshaft's main job?",
+                  "choices": [
+                    "Open and close the valves",
+                    "Mix fuel with air",
+                    "Turn the pistons' up-and-down motion into rotation",
+                    "Cool the engine"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "version_id": "u1-l2-k1-v2",
+                  "type": "tf",
+                  "hint": "Up-and-down in, spinning out.",
+                  "why": "That conversion is exactly what a crankshaft is for.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "statement": "The crankshaft converts the pistons' back-and-forth motion into rotation.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u1-l2-k1-v3",
+                  "type": "order",
+                  "hint": "Start with the fire, end with the spin.",
+                  "why": "Expanding gas pushes the piston, the rod transfers that to the crankpin, and the crankshaft turns.",
+                  "source_ids": [
+                    "wiki-ice",
+                    "wiki-crank"
+                  ],
+                  "prompt": "Put the power path in order, from the burn to the spinning shaft.",
+                  "items_in_order": [
+                    "Burning gas expands",
+                    "Piston is pushed down",
+                    "Connecting rod pushes the crankpin",
+                    "Crankshaft rotates"
+                  ]
+                }
+              ]
+            },
+            {
+              "check_id": "u1-l2-k2",
+              "concept": "Connecting rod and parts",
+              "difficulty": 1,
+              "card_ids": [
+                "u1-l2-c1",
+                "u1-l2-c2"
+              ],
+              "versions": [
+                {
+                  "version_id": "u1-l2-k2-v1",
+                  "type": "mc",
+                  "hint": "Its name says what it does.",
+                  "why": "Connecting rods carry each piston's motion to the crankshaft's crankpins.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "prompt": "Which part links a piston to the crankshaft?",
+                  "choices": [
+                    "Camshaft",
+                    "Connecting rod",
+                    "Spark plug",
+                    "Timing belt"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "version_id": "u1-l2-k2-v2",
+                  "type": "match",
+                  "hint": "Follow the force from the gas outward.",
+                  "why": "Gas pushes the piston, the rod links it to the crank, the crank spins, and the flywheel evens it out.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "prompt": "Match each part to its job.",
+                  "pairs": [
+                    {
+                      "left": "Piston",
+                      "right": "Gets pushed by the expanding gas"
+                    },
+                    {
+                      "left": "Connecting rod",
+                      "right": "Links piston to crankshaft"
+                    },
+                    {
+                      "left": "Crankshaft",
+                      "right": "Turns that motion into rotation"
+                    },
+                    {
+                      "left": "Flywheel",
+                      "right": "Smooths out the power pulses"
+                    }
+                  ]
+                },
+                {
+                  "version_id": "u1-l2-k2-v3",
+                  "type": "tf",
+                  "hint": "The rod's other end is on a shaft.",
+                  "why": "The connecting rod links the piston to the crankshaft.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "statement": "The connecting rod links the piston to the spark plug.",
+                  "answer": false
+                }
+              ]
+            },
+            {
+              "check_id": "u1-l2-k3",
+              "concept": "Flywheel and stroke",
+              "difficulty": 2,
+              "card_ids": [
+                "u1-l2-c2",
+                "u1-l2-c3"
+              ],
+              "versions": [
+                {
+                  "version_id": "u1-l2-k3-v1",
+                  "type": "mc",
+                  "hint": "Heavy spinning things resist changes in speed.",
+                  "why": "The flywheel smooths power delivery and reduces vibration.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "prompt": "Why is a heavy flywheel attached to the crankshaft?",
+                  "choices": [
+                    "To smooth power delivery and reduce vibration",
+                    "To ignite the fuel",
+                    "To pump coolant",
+                    "To open the intake valve"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "version_id": "u1-l2-k3-v2",
+                  "type": "tf",
+                  "hint": "Bigger crank throw, longer piston trip.",
+                  "why": "Stroke length is determined by the crankpin offset from the crankshaft axis.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "statement": "The distance between the crankshaft's center and its crankpins sets the engine's stroke length.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u1-l2-k3-v3",
+                  "type": "fill",
+                  "hint": "It's a wheel, and it's heavy.",
+                  "why": "A flywheel on the crankshaft smooths power delivery.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "prompt": "A heavy ___ on the crankshaft smooths out the pulses of power.",
+                  "answer": "flywheel",
+                  "bank": [
+                    "flywheel",
+                    "camshaft",
+                    "radiator",
+                    "piston"
+                  ]
+                },
+                {
+                  "version_id": "u1-l2-k3-v4",
+                  "type": "tf",
+                  "hint": "Think momentum, not temperature.",
+                  "why": "Its job is to smooth power and reduce vibration, not cooling.",
+                  "source_ids": [
+                    "wiki-crank"
+                  ],
+                  "statement": "A flywheel's main job is to cool the crankshaft.",
+                  "answer": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "boss": {
+        "boss_id": "u1-boss",
+        "name": "Crankjaw",
+        "title": "Golem of the Spark Plains",
+        "intro_line": "A little spark doesn't scare me. Show me where the fire goes.",
+        "defeat_line": "My crank just spins now. Fine. Pass.",
+        "check_ids": [
+          "u1-l1-k1",
+          "u1-l1-k2",
+          "u1-l1-k3",
+          "u1-l2-k1",
+          "u1-l2-k2",
+          "u1-l2-k3"
+        ],
+        "checks": [
+          {
+            "check_id": "u1-boss-k1",
+            "concept": "The engine's energy chain",
+            "difficulty": 3,
+            "card_ids": [
+              "u1-l1-c1",
+              "u1-l2-c1"
+            ],
+            "versions": [
+              {
+                "version_id": "u1-boss-k1-v1",
+                "type": "order",
+                "hint": "Start in the fuel tank, end at the spinning shaft.",
+                "why": "Burning releases chemical energy as hot, high-pressure gas, which pushes the piston, and the crank turns that into rotation.",
+                "source_ids": [
+                  "wiki-ice",
+                  "wiki-crank"
+                ],
+                "prompt": "Order the energy as it changes form in an engine.",
+                "items_in_order": [
+                  "Chemical energy in fuel",
+                  "Heat and pressure from burning",
+                  "Piston pushed in a straight line",
+                  "Crankshaft rotation"
+                ]
+              },
+              {
+                "version_id": "u1-boss-k1-v2",
+                "type": "mc",
+                "hint": "Where does the energy start?",
+                "why": "Fuel's chemical energy becomes hot expanding gas, and then motion.",
+                "source_ids": [
+                  "wiki-ice"
+                ],
+                "prompt": "Which path matches how an engine's energy changes form?",
+                "choices": [
+                  "Motion, then heat, then chemical",
+                  "Electric, then chemical, then heat",
+                  "Heat, then chemical, then motion",
+                  "Chemical, then heat and pressure, then motion"
+                ],
+                "answer": 3
+              },
+              {
+                "version_id": "u1-boss-k1-v3",
+                "type": "tf",
+                "hint": "Follow the energy.",
+                "why": "That is the full energy chain of an internal combustion engine.",
+                "source_ids": [
+                  "wiki-ice"
+                ],
+                "statement": "Burning fuel turns chemical energy into heat and pressure, which the engine turns into motion.",
+                "answer": true
+              },
+              {
+                "version_id": "u1-boss-k1-v4",
+                "type": "tf",
+                "hint": "Energy has to come from somewhere.",
+                "why": "The energy comes from the fuel; the crankshaft only changes its form of motion.",
+                "source_ids": [
+                  "wiki-ice",
+                  "wiki-crank"
+                ],
+                "statement": "An engine creates energy just by spinning the crankshaft.",
+                "answer": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "u2",
+      "title": "The Four Strokes",
+      "region_name": "Four-Stroke Valley",
+      "story_beat": "The valley's valves are jammed and the Warden won't let anything breathe. Learn the rhythm and walk through her gate.",
+      "levels": [
+        {
+          "level_id": "u2-l1",
+          "title": "Suck and Squeeze",
+          "objective": "Name the four strokes and nail what happens on intake and compression.",
+          "mode_hints": [
+            "drop_zone",
+            "hold_the_line"
+          ],
+          "cards": [
+            {
+              "card_id": "u2-l1-c1",
+              "title": "Four strokes, one cycle",
+              "body": "In a four-stroke engine the piston makes four strokes per cycle: intake, compression, power and exhaust. A stroke is one full trip of the piston up or down the cylinder.",
+              "visual": {
+                "type": "cycle",
+                "items": [
+                  "Intake",
+                  "Compression",
+                  "Power",
+                  "Exhaust"
+                ]
+              },
+              "source_ids": [
+                "wiki-4stroke"
+              ]
+            },
+            {
+              "card_id": "u2-l1-c2",
+              "title": "Intake",
+              "body": "The intake valve opens and the piston moves down. That creates a partial vacuum that pulls the air-fuel mix into the cylinder.",
+              "visual": {
+                "type": "steps",
+                "items": [
+                  "Intake valve opens",
+                  "Piston moves down",
+                  "Mix rushes in"
+                ]
+              },
+              "source_ids": [
+                "wiki-4stroke"
+              ]
+            },
+            {
+              "card_id": "u2-l1-c3",
+              "title": "Compression",
+              "body": "Both valves close and the piston moves back up, squeezing the air-fuel mix so it's ready to burn.",
+              "visual": {
+                "type": "compare",
+                "left": {
+                  "label": "Intake",
+                  "points": [
+                    "Intake valve open",
+                    "Piston moving down"
+                  ]
+                },
+                "right": {
+                  "label": "Compression",
+                  "points": [
+                    "Both valves closed",
+                    "Piston moving up"
+                  ]
+                }
+              },
+              "source_ids": [
+                "wiki-4stroke"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "u2-l1-k1",
+              "concept": "Order of the four strokes",
+              "difficulty": 1,
+              "card_ids": [
+                "u2-l1-c1"
+              ],
+              "versions": [
+                {
+                  "version_id": "u2-l1-k1-v1",
+                  "type": "order",
+                  "hint": "Breathe in, squeeze, bang, breathe out.",
+                  "why": "The four-stroke cycle runs intake, compression, power, exhaust.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "Put the four strokes in order.",
+                  "items_in_order": [
+                    "Intake",
+                    "Compression",
+                    "Power",
+                    "Exhaust"
+                  ]
+                },
+                {
+                  "version_id": "u2-l1-k1-v2",
+                  "type": "mc",
+                  "hint": "You have to squeeze before the bang.",
+                  "why": "After intake the piston rises with both valves closed: compression.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "Which stroke comes right after intake?",
+                  "choices": [
+                    "Power",
+                    "Compression",
+                    "Exhaust"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "version_id": "u2-l1-k1-v3",
+                  "type": "fill",
+                  "hint": "The stroke that makes the work.",
+                  "why": "The third stroke is power (also called combustion or expansion).",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "The four strokes are intake, compression, ___ and exhaust.",
+                  "answer": "power",
+                  "bank": [
+                    "power",
+                    "cooling",
+                    "idle",
+                    "oiling"
+                  ],
+                  "accept": [
+                    "combustion",
+                    "expansion"
+                  ]
+                },
+                {
+                  "version_id": "u2-l1-k1-v4",
+                  "type": "tf",
+                  "hint": "It's a loop.",
+                  "why": "After exhaust, the cycle starts over with intake.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "statement": "The exhaust stroke is followed by the next cycle's intake stroke.",
+                  "answer": true
+                }
+              ],
+              "mode_hints": [
+                "pickem",
+                "drop_zone"
+              ]
+            },
+            {
+              "check_id": "u2-l1-k2",
+              "concept": "Intake stroke",
+              "difficulty": 1,
+              "card_ids": [
+                "u2-l1-c2"
+              ],
+              "versions": [
+                {
+                  "version_id": "u2-l1-k2-v1",
+                  "type": "mc",
+                  "hint": "The name is a giveaway.",
+                  "why": "On intake, the intake valve is open while the piston draws the mix in.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "During the intake stroke, which valve is open?",
+                  "choices": [
+                    "The exhaust valve",
+                    "The intake valve",
+                    "Both valves",
+                    "Neither valve"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "version_id": "u2-l1-k2-v2",
+                  "type": "tf",
+                  "hint": "Moving down makes room.",
+                  "why": "The falling piston creates a partial vacuum that draws the mix in.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "statement": "On the intake stroke, the piston moves down and pulls the air-fuel mix in.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u2-l1-k2-v3",
+                  "type": "tf",
+                  "hint": "Which direction creates suction?",
+                  "why": "The piston moves down on intake; moving up would push gas out.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "statement": "On the intake stroke, the piston moves up to push the mix in.",
+                  "answer": false
+                },
+                {
+                  "version_id": "u2-l1-k2-v4",
+                  "type": "fill",
+                  "hint": "Think suction.",
+                  "why": "Its downward motion produces a partial vacuum (negative pressure).",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "The falling piston creates a partial ___ that draws the mix into the cylinder.",
+                  "answer": "vacuum",
+                  "bank": [
+                    "vacuum",
+                    "spark",
+                    "flame",
+                    "magnet"
+                  ]
+                }
+              ]
+            },
+            {
+              "check_id": "u2-l1-k3",
+              "concept": "Compression stroke",
+              "difficulty": 2,
+              "card_ids": [
+                "u2-l1-c1",
+                "u2-l1-c3"
+              ],
+              "versions": [
+                {
+                  "version_id": "u2-l1-k3-v1",
+                  "type": "mc",
+                  "hint": "You can't squeeze a leaky balloon.",
+                  "why": "Both intake and exhaust valves are closed so the mix can be compressed.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "What are the valves doing during the compression stroke?",
+                  "choices": [
+                    "Both are closed",
+                    "Both are open",
+                    "Only the exhaust is open",
+                    "Only the intake is open"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "version_id": "u2-l1-k3-v2",
+                  "type": "tf",
+                  "hint": "Up = squeeze.",
+                  "why": "From bottom to top dead center, the piston compresses the mix.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "statement": "During compression, the piston moves up and squeezes the air-fuel mix.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u2-l1-k3-v3",
+                  "type": "match",
+                  "hint": "Two strokes go down, two go up.",
+                  "why": "Intake and power move the piston down; compression and exhaust move it up.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "Match each stroke to what the piston and valves do.",
+                  "pairs": [
+                    {
+                      "left": "Intake",
+                      "right": "Piston down, intake valve open"
+                    },
+                    {
+                      "left": "Compression",
+                      "right": "Piston up, both valves closed"
+                    },
+                    {
+                      "left": "Power",
+                      "right": "Burning gas drives the piston down"
+                    },
+                    {
+                      "left": "Exhaust",
+                      "right": "Piston up, exhaust valve open"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level_id": "u2-l2",
+          "title": "Bang and Blow",
+          "objective": "Master the power and exhaust strokes, and why one cycle takes two crank turns.",
+          "mode_hints": [
+            "boss_raid",
+            "drop_zone"
+          ],
+          "cards": [
+            {
+              "card_id": "u2-l2-c1",
+              "title": "Power",
+              "body": "Near the top of the compression stroke, a spark plug lights the squeezed mix. The burning gas expands and forces the piston down. This is the stroke that makes the engine's work.",
+              "visual": {
+                "type": "steps",
+                "items": [
+                  "Spark",
+                  "Burn",
+                  "Expand",
+                  "Piston forced down"
+                ]
+              },
+              "source_ids": [
+                "wiki-4stroke"
+              ]
+            },
+            {
+              "card_id": "u2-l2-c2",
+              "title": "Exhaust",
+              "body": "The exhaust valve opens and the piston rises again, pushing the spent gases out. Then the cycle starts over.",
+              "visual": {
+                "type": "emblem",
+                "icon": "wind",
+                "caption": "Spent gas out, fresh cycle next"
+              },
+              "source_ids": [
+                "wiki-4stroke"
+              ]
+            },
+            {
+              "card_id": "u2-l2-c3",
+              "title": "Two turns per cycle",
+              "body": "One four-stroke cycle takes two full crankshaft turns, or 720 degrees. Each valve opens once per cycle, so the camshaft spins at half the crankshaft's speed.",
+              "visual": {
+                "type": "stat",
+                "value": "720°",
+                "label": "crank rotation per cycle"
+              },
+              "source_ids": [
+                "wiki-4stroke",
+                "wiki-cam"
+              ]
+            },
+            {
+              "card_id": "u2-l2-c4",
+              "title": "Otto's engine",
+              "body": "In 1876, Nicolaus Otto's engine became the first to compress the fuel mix before burning it. Four-stroke spark engines still run on what's called the Otto cycle.",
+              "visual": {
+                "type": "timeline",
+                "events": [
+                  {
+                    "when": "1860",
+                    "label": "Lenoir's gas engine"
+                  },
+                  {
+                    "when": "1876",
+                    "label": "Otto compresses the mix"
+                  }
+                ]
+              },
+              "source_ids": [
+                "wiki-4stroke",
+                "wiki-ice"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "u2-l2-k1",
+              "concept": "Power stroke",
+              "difficulty": 1,
+              "card_ids": [
+                "u2-l2-c1"
+              ],
+              "versions": [
+                {
+                  "version_id": "u2-l2-k1-v1",
+                  "type": "mc",
+                  "hint": "It's the one with the fire.",
+                  "why": "On the power stroke, burning gas forces the piston down and turns the crankshaft.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "Which stroke produces the engine's work?",
+                  "choices": [
+                    "Intake",
+                    "Compression",
+                    "Exhaust",
+                    "Power"
+                  ],
+                  "answer": 3
+                },
+                {
+                  "version_id": "u2-l2-k1-v2",
+                  "type": "tf",
+                  "hint": "Squeeze first, then spark.",
+                  "why": "Ignition happens around top dead center at the end of compression.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "statement": "In a gasoline engine, a spark plug lights the squeezed mix near the top of the compression stroke.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u2-l2-k1-v3",
+                  "type": "fill",
+                  "hint": "Bang.",
+                  "why": "That's the power (combustion/expansion) stroke.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "The ___ stroke is when burning gas forces the piston down.",
+                  "answer": "power",
+                  "bank": [
+                    "power",
+                    "intake",
+                    "exhaust",
+                    "compression"
+                  ],
+                  "accept": [
+                    "combustion",
+                    "expansion"
+                  ]
+                },
+                {
+                  "version_id": "u2-l2-k1-v4",
+                  "type": "explain",
+                  "hint": "What does the flywheel store?",
+                  "why": "Only the power stroke makes work; the rest run on stored momentum.",
+                  "source_ids": [
+                    "wiki-4stroke",
+                    "wiki-crank"
+                  ],
+                  "prompt": "Only one stroke in four pushes the crankshaft. Explain which one, and what keeps the engine turning through the other three.",
+                  "rubric": [
+                    "Names the power stroke as the one driven by burning gas",
+                    "Says the other strokes use motion the engine already has",
+                    "Mentions the flywheel's stored spin or other cylinders"
+                  ],
+                  "model_answer": "The power stroke is the only one where burning gas pushes the piston. On intake, compression and exhaust the crankshaft moves the piston instead, using spin stored in the flywheel and, in multi-cylinder engines, power from other cylinders firing."
+                }
+              ]
+            },
+            {
+              "check_id": "u2-l2-k2",
+              "concept": "Exhaust stroke",
+              "difficulty": 1,
+              "card_ids": [
+                "u2-l2-c2"
+              ],
+              "versions": [
+                {
+                  "version_id": "u2-l2-k2-v1",
+                  "type": "mc",
+                  "hint": "Out with the old.",
+                  "why": "The rising piston expels burned gases through the open exhaust valve.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "What does the exhaust stroke do?",
+                  "choices": [
+                    "Pulls in fresh air",
+                    "Squeezes the mix",
+                    "Pushes the spent gases out",
+                    "Lights the fuel"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "version_id": "u2-l2-k2-v2",
+                  "type": "tf",
+                  "hint": "Which door lets gas out?",
+                  "why": "On exhaust, the exhaust valve is open; the intake stays shut.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "statement": "During the exhaust stroke, the intake valve is open.",
+                  "answer": false
+                },
+                {
+                  "version_id": "u2-l2-k2-v3",
+                  "type": "order",
+                  "hint": "Intake, compression, power, exhaust.",
+                  "why": "That's one complete four-stroke cycle.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "One cylinder runs a full cycle. Put what happens in order.",
+                  "items_in_order": [
+                    "Fresh mix drawn in",
+                    "Mix squeezed",
+                    "Spark lights the mix",
+                    "Spent gas pushed out"
+                  ]
+                }
+              ]
+            },
+            {
+              "check_id": "u2-l2-k3",
+              "concept": "Crank turns and cam speed",
+              "difficulty": 2,
+              "card_ids": [
+                "u2-l2-c3"
+              ],
+              "versions": [
+                {
+                  "version_id": "u2-l2-k3-v1",
+                  "type": "mc",
+                  "hint": "Four strokes, two per turn.",
+                  "why": "Each turn moves the piston down and up once, so four strokes take two turns (720 degrees).",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "How many full crankshaft turns does one four-stroke cycle take?",
+                  "choices": [
+                    "1",
+                    "2",
+                    "4",
+                    "3"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "version_id": "u2-l2-k3-v2",
+                  "type": "tf",
+                  "hint": "Valves open once per cycle; the crank turns twice.",
+                  "why": "The camshaft is geared to half crank speed in a four-stroke.",
+                  "source_ids": [
+                    "wiki-cam"
+                  ],
+                  "statement": "In a four-stroke engine, the camshaft spins at half the crankshaft's speed.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u2-l2-k3-v3",
+                  "type": "fill",
+                  "hint": "Two full circles.",
+                  "why": "Two turns of 360 degrees each is 720 degrees.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "prompt": "One four-stroke cycle takes ___ degrees of crankshaft rotation.",
+                  "answer": "720",
+                  "bank": [
+                    "720",
+                    "360",
+                    "180",
+                    "1440"
+                  ]
+                },
+                {
+                  "version_id": "u2-l2-k3-v4",
+                  "type": "tf",
+                  "hint": "Which shaft is slower?",
+                  "why": "It's the opposite: the camshaft spins at half crank speed.",
+                  "source_ids": [
+                    "wiki-cam"
+                  ],
+                  "statement": "In a four-stroke engine, the camshaft spins twice as fast as the crankshaft.",
+                  "answer": false
+                }
+              ],
+              "mode_hints": [
+                "pickem",
+                "boss_raid"
+              ]
+            },
+            {
+              "check_id": "u2-l2-k4",
+              "concept": "Otto's 1876 engine",
+              "difficulty": 2,
+              "card_ids": [
+                "u2-l2-c4"
+              ],
+              "versions": [
+                {
+                  "version_id": "u2-l2-k4-v1",
+                  "type": "mc",
+                  "hint": "The gasoline cycle is named after him.",
+                  "why": "Nicolaus Otto's 1876 engine introduced compressing the charge before ignition.",
+                  "source_ids": [
+                    "wiki-4stroke",
+                    "wiki-ice"
+                  ],
+                  "prompt": "Whose 1876 engine was the first to compress the fuel mix before burning it?",
+                  "choices": [
+                    "Nicolaus Otto",
+                    "Rudolf Diesel",
+                    "Karl Benz",
+                    "James Watt"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "version_id": "u2-l2-k4-v2",
+                  "type": "tf",
+                  "hint": "Named for its inventor.",
+                  "why": "The four-stroke gasoline cycle is known as the Otto cycle.",
+                  "source_ids": [
+                    "wiki-4stroke"
+                  ],
+                  "statement": "The four-stroke spark-ignition cycle is often called the Otto cycle.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u2-l2-k4-v3",
+                  "type": "fill",
+                  "hint": "Same year the telephone was patented.",
+                  "why": "Otto's engine dates to 1876.",
+                  "source_ids": [
+                    "wiki-ice"
+                  ],
+                  "prompt": "Nicolaus Otto's compressed-charge engine was built in ___.",
+                  "answer": "1876",
+                  "bank": [
+                    "1876",
+                    "1776",
+                    "1908",
+                    "1955"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "boss": {
+        "boss_id": "u2-boss",
+        "name": "Valvora",
+        "title": "Warden of Four-Stroke Valley",
+        "intro_line": "Intake, compression, power, exhaust. Miss a beat and you're spent gas.",
+        "defeat_line": "You kept the rhythm. My gates are open.",
+        "check_ids": [
+          "u2-l1-k1",
+          "u2-l1-k2",
+          "u2-l1-k3",
+          "u2-l2-k1",
+          "u2-l2-k2",
+          "u2-l2-k3",
+          "u2-l2-k4"
+        ],
+        "checks": [
+          {
+            "check_id": "u2-boss-k1",
+            "concept": "Valve states on every stroke",
+            "difficulty": 3,
+            "card_ids": [
+              "u2-l1-c1",
+              "u2-l1-c3",
+              "u2-l2-c1",
+              "u2-l2-c2"
+            ],
+            "versions": [
+              {
+                "version_id": "u2-boss-k1-v1",
+                "type": "match",
+                "hint": "Only two strokes have a valve open.",
+                "why": "Valves open only on intake and exhaust; both are closed for compression and power.",
+                "source_ids": [
+                  "wiki-4stroke"
+                ],
+                "prompt": "Match each stroke to its valves and piston.",
+                "pairs": [
+                  {
+                    "left": "Intake",
+                    "right": "Intake open, piston falling"
+                  },
+                  {
+                    "left": "Compression",
+                    "right": "Both closed, piston rising"
+                  },
+                  {
+                    "left": "Power",
+                    "right": "Both closed, piston forced down"
+                  },
+                  {
+                    "left": "Exhaust",
+                    "right": "Exhaust open, piston rising"
+                  }
+                ]
+              },
+              {
+                "version_id": "u2-boss-k1-v2",
+                "type": "mc",
+                "hint": "Closed valves and moving down.",
+                "why": "Closed valves plus a falling piston driven by gas is the power stroke.",
+                "source_ids": [
+                  "wiki-4stroke"
+                ],
+                "prompt": "Both valves are closed and burning gas is forcing the piston down. Which stroke is this?",
+                "choices": [
+                  "Compression",
+                  "Intake",
+                  "Exhaust",
+                  "Power"
+                ],
+                "answer": 3
+              },
+              {
+                "version_id": "u2-boss-k1-v3",
+                "type": "tf",
+                "hint": "Squeeze and bang need a sealed cylinder.",
+                "why": "The cylinder is sealed for both compression and power.",
+                "source_ids": [
+                  "wiki-4stroke"
+                ],
+                "statement": "Both valves are closed during the compression stroke and the power stroke.",
+                "answer": true
+              },
+              {
+                "version_id": "u2-boss-k1-v4",
+                "type": "mc",
+                "hint": "Rising with a valve open means pushing gas out.",
+                "why": "That's the exhaust stroke.",
+                "source_ids": [
+                  "wiki-4stroke"
+                ],
+                "prompt": "The exhaust valve is open and the piston is rising. Which stroke is this?",
+                "choices": [
+                  "Intake",
+                  "Compression",
+                  "Exhaust",
+                  "Power"
+                ],
+                "answer": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "u3",
+      "title": "Beyond the Spark",
+      "region_name": "Diesel Docks",
+      "story_beat": "The docks run on squeezed air and wasted heat. Beat the Leviathan and the Great Engine roars back.",
+      "levels": [
+        {
+          "level_id": "u3-l1",
+          "title": "Squeeze to Ignite",
+          "objective": "Explain how a diesel lights its fuel with no spark plug.",
+          "mode_hints": [
+            "drop_zone",
+            "pickem"
+          ],
+          "cards": [
+            {
+              "card_id": "u3-l1-c1",
+              "title": "No spark needed",
+              "body": "A diesel compresses only air. Squeezing it that hard heats it up, so fuel sprayed in near the top of the stroke ignites on its own. That's called compression ignition.",
+              "visual": {
+                "type": "steps",
+                "items": [
+                  "Air in",
+                  "Squeeze hard",
+                  "Air gets hot",
+                  "Fuel sprayed in",
+                  "Lights itself"
+                ]
+              },
+              "source_ids": [
+                "wiki-diesel"
+              ]
+            },
+            {
+              "card_id": "u3-l1-c2",
+              "title": "A harder squeeze",
+              "body": "Diesels typically run compression ratios of about 15:1 to 23:1. Because only air is in the cylinder while it's squeezed, nothing can light too early.",
+              "visual": {
+                "type": "stat",
+                "value": "15-23 : 1",
+                "label": "typical diesel compression ratio"
+              },
+              "source_ids": [
+                "wiki-diesel"
+              ]
+            },
+            {
+              "card_id": "u3-l1-c3",
+              "title": "Rudolf Diesel",
+              "body": "German engineer Rudolf Diesel published his engine theory in 1893. Diesels went into ships and submarines from the 1910s, then trains, trucks, farm machines and generators.",
+              "visual": {
+                "type": "timeline",
+                "events": [
+                  {
+                    "when": "1876",
+                    "label": "Otto's four-stroke"
+                  },
+                  {
+                    "when": "1893",
+                    "label": "Diesel's engine theory"
+                  },
+                  {
+                    "when": "1910s",
+                    "label": "Diesels go to sea"
+                  }
+                ]
+              },
+              "source_ids": [
+                "wiki-diesel"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "u3-l1-k1",
+              "concept": "Compression ignition",
+              "difficulty": 1,
+              "card_ids": [
+                "u3-l1-c1"
+              ],
+              "versions": [
+                {
+                  "version_id": "u3-l1-k1-v1",
+                  "type": "mc",
+                  "hint": "Squeeze air hard enough and it gets hot.",
+                  "why": "Diesels rely on the high temperature of compressed air to ignite the fuel.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "prompt": "What lights the fuel in a diesel engine?",
+                  "choices": [
+                    "A spark plug",
+                    "Heat from highly compressed air",
+                    "A pilot flame",
+                    "Friction from the piston rings"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "version_id": "u3-l1-k1-v2",
+                  "type": "tf",
+                  "hint": "Diesels have another name: compression-ignition engines.",
+                  "why": "No spark plug: the hot compressed air ignites the fuel.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "statement": "A diesel engine uses a spark plug to light its fuel.",
+                  "answer": false
+                },
+                {
+                  "version_id": "u3-l1-k1-v3",
+                  "type": "fill",
+                  "hint": "What does a diesel do hardest?",
+                  "why": "They're called compression-ignition (CI) engines.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "prompt": "Diesels are also called ___-ignition engines.",
+                  "answer": "compression",
+                  "bank": [
+                    "compression",
+                    "spark",
+                    "flame",
+                    "battery"
+                  ]
+                },
+                {
+                  "version_id": "u3-l1-k1-v4",
+                  "type": "explain",
+                  "hint": "Start with what's in the cylinder.",
+                  "why": "Compression heats the air enough to ignite injected fuel.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "prompt": "Explain how a diesel lights its fuel without a spark.",
+                  "rubric": [
+                    "Only air is compressed",
+                    "Compression makes the air very hot",
+                    "Fuel sprayed into the hot air ignites on its own"
+                  ],
+                  "model_answer": "A diesel squeezes only air, very hard, which makes the air extremely hot. Near the top of the stroke fuel is sprayed in, and the hot air lights it with no spark needed."
+                }
+              ]
+            },
+            {
+              "check_id": "u3-l1-k2",
+              "concept": "Diesel compression ratio",
+              "difficulty": 2,
+              "card_ids": [
+                "u3-l1-c2"
+              ],
+              "versions": [
+                {
+                  "version_id": "u3-l1-k2-v1",
+                  "type": "mc",
+                  "hint": "Typical diesels sit between 15:1 and 23:1.",
+                  "why": "Diesel compression ratios are typically between 15:1 and 23:1.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "prompt": "Which is a typical diesel compression ratio?",
+                  "choices": [
+                    "About 18:1",
+                    "About 2:1",
+                    "About 4:1",
+                    "About 100:1"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "version_id": "u3-l1-k2-v2",
+                  "type": "tf",
+                  "hint": "No fuel in the cylinder means nothing to light early.",
+                  "why": "Only air is compressed, so there's no risk of pre-ignition from a high ratio.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "statement": "Diesels can use much higher compression ratios than spark engines because they squeeze only air.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u3-l1-k2-v3",
+                  "type": "mc",
+                  "hint": "What's missing from the cylinder during compression?",
+                  "why": "Without fuel in the squeezed charge, a high ratio can't cause early ignition.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "prompt": "Why can a diesel squeeze harder than a gasoline engine?",
+                  "choices": [
+                    "Diesel fuel can't burn",
+                    "It has no pistons",
+                    "It uses a bigger spark",
+                    "Only air is in the cylinder while it's squeezed"
+                  ],
+                  "answer": 3
+                }
+              ]
+            },
+            {
+              "check_id": "u3-l1-k3",
+              "concept": "Diesel history and uses",
+              "difficulty": 1,
+              "card_ids": [
+                "u3-l1-c3"
+              ],
+              "versions": [
+                {
+                  "version_id": "u3-l1-k3-v1",
+                  "type": "mc",
+                  "hint": "It's right in the name.",
+                  "why": "It's named for German engineer Rudolf Diesel.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "prompt": "Who is the diesel engine named after?",
+                  "choices": [
+                    "Nicolaus Otto",
+                    "Henry Ford",
+                    "Rudolf Diesel",
+                    "Karl Benz"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "version_id": "u3-l1-k3-v2",
+                  "type": "tf",
+                  "hint": "Think big and heavy.",
+                  "why": "Diesels are used in ships, locomotives, trucks, heavy equipment and generators.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "statement": "Diesel engines power ships, trains and heavy trucks.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u3-l1-k3-v3",
+                  "type": "fill",
+                  "hint": "Late 1800s.",
+                  "why": "His essay on a 'rational heat motor' came out in 1893.",
+                  "source_ids": [
+                    "wiki-diesel"
+                  ],
+                  "prompt": "Rudolf Diesel published his engine theory in ___.",
+                  "answer": "1893",
+                  "bank": [
+                    "1893",
+                    "1776",
+                    "1950",
+                    "1820"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level_id": "u3-l2",
+          "title": "Where the Energy Goes",
+          "objective": "Know where a car's fuel energy goes, and how two-strokes differ.",
+          "mode_hints": [
+            "idle_base",
+            "pickem"
+          ],
+          "cards": [
+            {
+              "card_id": "u3-l2-c1",
+              "title": "Most of it is heat",
+              "body": "In a typical gas car, only about 12% to 30% of the fuel's energy moves the car down the road, depending on the driving. Most of the rest is lost in the engine, mainly as heat.",
+              "visual": {
+                "type": "stat",
+                "value": "12-30%",
+                "label": "of fuel energy moves a gas car"
+              },
+              "source_ids": [
+                "doe-energy"
+              ]
+            },
+            {
+              "card_id": "u3-l2-c2",
+              "title": "The diesel edge",
+              "body": "Diesel engines have lower losses and are generally about one-third more efficient than gasoline engines.",
+              "visual": {
+                "type": "compare",
+                "left": {
+                  "label": "Gasoline",
+                  "points": [
+                    "Spark lights the mix",
+                    "Baseline efficiency"
+                  ]
+                },
+                "right": {
+                  "label": "Diesel",
+                  "points": [
+                    "Hot air lights the fuel",
+                    "About 1/3 more efficient"
+                  ]
+                }
+              },
+              "source_ids": [
+                "doe-energy",
+                "wiki-diesel"
+              ]
+            },
+            {
+              "card_id": "u3-l2-c3",
+              "title": "The two-stroke shortcut",
+              "body": "A two-stroke finishes its cycle in one crankshaft turn, so it fires every revolution. That makes it light and strong for its size, which is why chainsaws and leaf blowers use it.",
+              "visual": {
+                "type": "compare",
+                "left": {
+                  "label": "Two-stroke",
+                  "points": [
+                    "1 crank turn per cycle",
+                    "Fires every turn"
+                  ]
+                },
+                "right": {
+                  "label": "Four-stroke",
+                  "points": [
+                    "2 crank turns per cycle",
+                    "Fires every other turn"
+                  ]
+                }
+              },
+              "source_ids": [
+                "wiki-2stroke"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "check_id": "u3-l2-k1",
+              "concept": "Where a gas car's energy goes",
+              "difficulty": 2,
+              "card_ids": [
+                "u3-l2-c1"
+              ],
+              "versions": [
+                {
+                  "version_id": "u3-l2-k1-v1",
+                  "type": "mc",
+                  "hint": "Less than a third.",
+                  "why": "fueleconomy.gov puts it at only about 12%-30%, depending on the drive cycle.",
+                  "source_ids": [
+                    "doe-energy"
+                  ],
+                  "prompt": "Roughly what share of a gas car's fuel energy actually moves it down the road?",
+                  "choices": [
+                    "About 90%",
+                    "About 12-30%",
+                    "About 60-70%",
+                    "Nearly 100%"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "version_id": "u3-l2-k1-v2",
+                  "type": "tf",
+                  "hint": "Engines get hot for a reason.",
+                  "why": "Most energy is lost in the engine, primarily as heat.",
+                  "source_ids": [
+                    "doe-energy"
+                  ],
+                  "statement": "In a gas car, most of the fuel's energy is lost in the engine, mainly as heat.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u3-l2-k1-v3",
+                  "type": "fill",
+                  "hint": "Touch the hood after a drive.",
+                  "why": "The biggest engine loss is heat.",
+                  "source_ids": [
+                    "doe-energy"
+                  ],
+                  "prompt": "Most of the energy a gas engine wastes leaves as ___.",
+                  "answer": "heat",
+                  "bank": [
+                    "heat",
+                    "light",
+                    "sound",
+                    "magnetism"
+                  ]
+                },
+                {
+                  "version_id": "u3-l2-k1-v4",
+                  "type": "tf",
+                  "hint": "Remember the 12-30% figure.",
+                  "why": "Only about 12%-30% moves the car; most is lost.",
+                  "source_ids": [
+                    "doe-energy"
+                  ],
+                  "statement": "A typical gas car turns most of its fuel energy into forward motion.",
+                  "answer": false
+                }
+              ]
+            },
+            {
+              "check_id": "u3-l2-k2",
+              "concept": "Diesel vs gasoline efficiency",
+              "difficulty": 2,
+              "card_ids": [
+                "u3-l2-c2",
+                "u3-l2-c3"
+              ],
+              "versions": [
+                {
+                  "version_id": "u3-l2-k2-v1",
+                  "type": "mc",
+                  "hint": "A meaningful but not huge edge.",
+                  "why": "Diesels are generally about one-third more efficient than gasoline engines.",
+                  "source_ids": [
+                    "doe-energy"
+                  ],
+                  "prompt": "Compared with gasoline engines, diesels are generally about how much more efficient?",
+                  "choices": [
+                    "About one-third",
+                    "About ten times",
+                    "About the same",
+                    "They're less efficient"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "version_id": "u3-l2-k2-v2",
+                  "type": "tf",
+                  "hint": "High compression helps efficiency.",
+                  "why": "Diesels are generally about one-third more efficient.",
+                  "source_ids": [
+                    "doe-energy"
+                  ],
+                  "statement": "Diesel engines are generally less efficient than gasoline engines.",
+                  "answer": false
+                },
+                {
+                  "version_id": "u3-l2-k2-v3",
+                  "type": "match",
+                  "hint": "Spark, squeeze, or speed.",
+                  "why": "Gasoline uses spark ignition, diesel uses compression ignition, and a two-stroke fires every revolution.",
+                  "source_ids": [
+                    "wiki-diesel",
+                    "wiki-2stroke"
+                  ],
+                  "prompt": "Match each engine to its trait.",
+                  "pairs": [
+                    {
+                      "left": "Gasoline engine",
+                      "right": "A spark plug lights the mix"
+                    },
+                    {
+                      "left": "Diesel engine",
+                      "right": "Hot squeezed air lights the fuel"
+                    },
+                    {
+                      "left": "Two-stroke engine",
+                      "right": "Fires every crank turn"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "check_id": "u3-l2-k3",
+              "concept": "Two-stroke engines",
+              "difficulty": 2,
+              "card_ids": [
+                "u3-l2-c3"
+              ],
+              "versions": [
+                {
+                  "version_id": "u3-l2-k3-v1",
+                  "type": "mc",
+                  "hint": "Two strokes: one up, one down.",
+                  "why": "A two-stroke completes its cycle in one crankshaft revolution.",
+                  "source_ids": [
+                    "wiki-2stroke"
+                  ],
+                  "prompt": "How many crankshaft turns does a two-stroke engine need per power cycle?",
+                  "choices": [
+                    "2",
+                    "4",
+                    "3",
+                    "1"
+                  ],
+                  "answer": 3
+                },
+                {
+                  "version_id": "u3-l2-k3-v2",
+                  "type": "tf",
+                  "hint": "One turn, one cycle.",
+                  "why": "Its power stroke comes every revolution, twice as often as a four-stroke.",
+                  "source_ids": [
+                    "wiki-2stroke"
+                  ],
+                  "statement": "A two-stroke engine fires on every turn of the crankshaft.",
+                  "answer": true
+                },
+                {
+                  "version_id": "u3-l2-k3-v3",
+                  "type": "fill",
+                  "hint": "Why do chainsaws use them?",
+                  "why": "Two-strokes often have a higher power-to-weight ratio.",
+                  "source_ids": [
+                    "wiki-2stroke"
+                  ],
+                  "prompt": "Because it fires every turn, a two-stroke often has a high power-to-___ ratio.",
+                  "answer": "weight",
+                  "bank": [
+                    "weight",
+                    "noise",
+                    "fuel",
+                    "color"
+                  ]
+                },
+                {
+                  "version_id": "u3-l2-k3-v4",
+                  "type": "mc",
+                  "hint": "Small, portable, hand-held.",
+                  "why": "Two-strokes remain common in power tools like chainsaws and leaf blowers.",
+                  "source_ids": [
+                    "wiki-2stroke"
+                  ],
+                  "prompt": "Where are two-stroke engines still common?",
+                  "choices": [
+                    "New passenger cars in the US",
+                    "Jet airliners",
+                    "Chainsaws and leaf blowers",
+                    "Electric scooters"
+                  ],
+                  "answer": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "boss": {
+        "boss_id": "u3-boss",
+        "name": "Thermox",
+        "title": "Leviathan of Lost Heat",
+        "intro_line": "Most of your fuel ends up as MY heat. Prove you know where it goes.",
+        "defeat_line": "Cooling down. You earned the docks.",
+        "check_ids": [
+          "u3-l1-k1",
+          "u3-l1-k2",
+          "u3-l1-k3",
+          "u3-l2-k1",
+          "u3-l2-k2",
+          "u3-l2-k3"
+        ],
+        "checks": [
+          {
+            "check_id": "u3-boss-k1",
+            "concept": "Spark vs compression ignition",
+            "difficulty": 3,
+            "card_ids": [
+              "u3-l1-c1",
+              "u3-l2-c2"
+            ],
+            "versions": [
+              {
+                "version_id": "u3-boss-k1-v1",
+                "type": "mc",
+                "hint": "No spark, high squeeze.",
+                "why": "Air-only compression and self-ignition of injected fuel is the diesel cycle.",
+                "source_ids": [
+                  "wiki-diesel"
+                ],
+                "prompt": "A cylinder takes in only air, squeezes it about 18:1, then fuel is sprayed in and lights itself. What engine is this?",
+                "choices": [
+                  "A gasoline engine",
+                  "A diesel",
+                  "A steam engine",
+                  "A two-stroke chainsaw"
+                ],
+                "answer": 1
+              },
+              {
+                "version_id": "u3-boss-k1-v2",
+                "type": "tf",
+                "hint": "Same rhythm, different match.",
+                "why": "Both run intake, compression, power, exhaust; gasoline uses a spark, diesel uses compression heat.",
+                "source_ids": [
+                  "wiki-4stroke",
+                  "wiki-diesel"
+                ],
+                "statement": "Four-stroke gasoline and four-stroke diesel engines share the same four strokes but light the fuel differently.",
+                "answer": true
+              },
+              {
+                "version_id": "u3-boss-k1-v3",
+                "type": "match",
+                "hint": "One from each region you crossed.",
+                "why": "Each item is a key idea from the three regions.",
+                "source_ids": [
+                  "wiki-4stroke",
+                  "wiki-diesel",
+                  "wiki-crank",
+                  "wiki-cam"
+                ],
+                "prompt": "Match each part or effect to its job.",
+                "pairs": [
+                  {
+                    "left": "Spark plug",
+                    "right": "Lights the mix in a gasoline engine"
+                  },
+                  {
+                    "left": "Hot compressed air",
+                    "right": "Lights the fuel in a diesel"
+                  },
+                  {
+                    "left": "Flywheel",
+                    "right": "Smooths power between firings"
+                  },
+                  {
+                    "left": "Camshaft",
+                    "right": "Opens the valves at half crank speed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
