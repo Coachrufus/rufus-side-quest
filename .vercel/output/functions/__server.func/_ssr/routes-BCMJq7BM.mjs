@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { K as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as COLORS, r as accentHex } from "./router-BDpdZ6rZ.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-BhjadCY6.js
+import { n as COLORS, r as accentHex } from "./router-6Zn14gs-.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-BCMJq7BM.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var GRADED$1 = /* @__PURE__ */ new Set([
@@ -6691,7 +6691,7 @@ function IdleBase({ plans, tierSum, base, coins, boosted, reduce, server, onServ
 		]
 	});
 }
-var BUILD_ID = "sq-20261130-full1";
+var BUILD_ID = "sq-20261202-gbmove";
 /** Raw plan JSON, filled by the app loader and by tests. Games never read these files. */
 var PACK_SOURCES = [];
 var CONTENT_SEEN = "sq.v1.content.seen";
