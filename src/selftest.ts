@@ -775,9 +775,9 @@ expect(
     noticesFor([{ plan_id: "camp", plan_version: 1 }], [{ plan_id: "camp", plan_version: 2, plan: { title: "Camp" } }])[0]?.kind === "updated",
 );
 const sw = readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
-expect("the service worker precaches the first visit", sw.includes("sq-20261130-full1") && sw.includes('const CACHE = "sidequest-" + BUILD_ID') && sw.includes("cache.addAll") && sw.includes("/plans/how-engines-work.v1.sq.json") && sw.includes('req.method !== "GET"') && sw.includes("url.origin !== self.location.origin") && sw.includes('req.mode === "navigate"') && sw.includes('cache.match("/")'));
+expect("the service worker precaches the first visit", sw.includes("sq-20261202-gbmove") && sw.includes('const CACHE = "sidequest-" + BUILD_ID') && sw.includes("cache.addAll") && sw.includes("/plans/how-engines-work.v1.sq.json") && sw.includes('req.method !== "GET"') && sw.includes("url.origin !== self.location.origin") && sw.includes('req.mode === "navigate"') && sw.includes('cache.match("/")'));
 const buildId = readFileSync(new URL("./sq/build.ts", import.meta.url), "utf8");
-expect("build id is full1", buildId.includes("sq-20261130-full1"));
+expect("build id is gbmove", buildId.includes("sq-20261202-gbmove"));
 const cloudSrc = readFileSync(new URL("./sq/ui/Cloud.tsx", import.meta.url), "utf8");
 const gameSrc = readFileSync(new URL("./sq/ui/GameApp.tsx", import.meta.url), "utf8");
 const holdSrc = readFileSync(new URL("./sq/ui/HoldLine.tsx", import.meta.url), "utf8");

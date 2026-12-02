@@ -1,4 +1,4 @@
-const BUILD_ID = "sq-20261130-full1";
+const BUILD_ID = "sq-20261202-gbmove";
 const CACHE = "sidequest-" + BUILD_ID;
 const PRECACHE = [
   "/",
