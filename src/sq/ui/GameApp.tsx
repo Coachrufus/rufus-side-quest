@@ -52,7 +52,7 @@ import "../content/packs/bundled.ts";
 import { loadBundledPlans } from "../content/questions.ts";
 import { arcadeListing, gameById } from "../games/registry.ts";
 import { markTaught, readCoreClears, readTaught, writeCoreClears } from "../games/progress.ts";
-import { readWalkMul, speedLabel, writeWalkMul } from "../games/path_defend/logic.ts";
+import { clearPathRun, forgetBootPathRun, readBestScore, readBootPathRun, readWalkMul, speedLabel, writeBestScore, writeWalkMul } from "../games/path_defend/logic.ts";
 import { PathDefend, type DefendSummary } from "../games/path_defend/PathDefend.tsx";
 import {
   allExplains,
@@ -154,7 +154,11 @@ export function GameApp() {
   const [tab, setTab] = useState<Tab>("hub");
   const [coreClears, setCoreClears] = useState(() => readCoreClears());
   const [walkMul, setWalkMul] = useState<1 | 1.5 | 2.3>(() => readWalkMul());
-  const [screen, setScreen] = useState<Screen>(() => (readCoreClears() === 0 ? { name: "defend", mission: 0, nonce: 1 } : { name: "hub" }));
+  const [screen, setScreen] = useState<Screen>(() => {
+    const saved = readBootPathRun();
+    if (saved) return { name: "defend", mission: saved.mission, nonce: 1 };
+    return readCoreClears() === 0 ? { name: "defend", mission: 0, nonce: 1 } : { name: "hub" };
+  });
   const [stack, setStack] = useState<Screen[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [quitSignal, setQuitSignal] = useState(0);
@@ -794,6 +798,8 @@ export function GameApp() {
   }
 
   function quitDefend() {
+    clearPathRun();
+    forgetBootPathRun();
     if (readCoreClears() >= 1) setScreen({ name: "hub" });
     else setScreen({ name: "defend", mission: 0, nonce: Date.now() });
   }
@@ -811,6 +817,9 @@ export function GameApp() {
   }
 
   function settleDefend(summary: DefendSummary) {
+    clearPathRun();
+    forgetBootPathRun();
+    writeBestScore(summary.score);
     if (summary.mission > 0 && summary.result === "win") {
       const next = readCoreClears() + 1;
       writeCoreClears(next);
@@ -920,7 +929,7 @@ export function GameApp() {
     return (
       <div className="sq-splash">
         <img src="/icon-512.png" alt="" width={168} height={168} />
-        <div className="sq-wordmark">Side Quest</div>
+        <h1 className="sq-wordmark">Side Quest</h1>
       </div>
     );
   }
@@ -984,6 +993,9 @@ export function GameApp() {
             <span>{listing.play.title}</span>
             {coreClears >= 1 ? (
               <span data-qa="mission-ready">Mission {coreClears + 1} ready</span>
+            ) : null}
+            {readBestScore() > 0 ? (
+              <span className="sq-num" data-qa="best-score">Best {readBestScore()}</span>
             ) : null}
             {coreClears >= 1 ? (
               <svg className="sq-arcade-still" viewBox="0 0 64 80" aria-hidden="true">

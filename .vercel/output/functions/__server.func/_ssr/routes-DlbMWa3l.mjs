@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { K as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as COLORS, r as accentHex } from "./router-6Zn14gs-.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-BCMJq7BM.js
+import { n as COLORS, r as accentHex } from "./router-CXjzNvQw.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-DlbMWa3l.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var GRADED$1 = /* @__PURE__ */ new Set([
@@ -6691,7 +6691,7 @@ function IdleBase({ plans, tierSum, base, coins, boosted, reduce, server, onServ
 		]
 	});
 }
-var BUILD_ID = "sq-20261202-gbmove";
+var BUILD_ID = "sq-20261225-a11y";
 /** Raw plan JSON, filled by the app loader and by tests. Games never read these files. */
 var PACK_SOURCES = [];
 var CONTENT_SEEN = "sq.v1.content.seen";
@@ -7330,6 +7330,139 @@ function heartsAfterMiss(hearts, tutorial, asked) {
 function runContinues(tutorial, wave, hearts) {
 	return hearts > 0 && !tutorial && wave < 3;
 }
+var PATH_RUN_KEY = "sq.v1.ui.pathRun";
+var PATH_BEST_KEY = "sq.v1.ui.pathBest";
+var LIVE_PHASES = /* @__PURE__ */ new Set([
+	"place",
+	"pop",
+	"walk",
+	"ask",
+	"slip",
+	"hit",
+	"why",
+	"stamp",
+	"upgrade",
+	"gap"
+]);
+function asFinite(value, fallback) {
+	const n = typeof value === "number" ? value : Number(value);
+	return Number.isFinite(n) ? n : fallback;
+}
+function asCount(value, fallback = 0) {
+	return Math.max(0, Math.floor(asFinite(value, fallback)));
+}
+/** Mid-question and juice phases resume on the walk so a phone session does not lose the wave. */
+function resumePhase(phase, tutorial, tower) {
+	if (phase === "upgrade" || phase === "gap" || phase === "pop" || phase === "place") return phase;
+	if (phase === "walk") return "walk";
+	if (!tower) return tutorial ? "place" : "walk";
+	return "walk";
+}
+function resumeWalkLeft(phase, walkLeft) {
+	if (phase === "ask" || phase === "why" || phase === "slip" || phase === "hit" || phase === "stamp") return 1.2;
+	return Math.max(.2, asFinite(walkLeft, 1.2));
+}
+function parsePathRun(raw) {
+	if (!raw) return null;
+	try {
+		const parsed = JSON.parse(raw);
+		if (!parsed || parsed.version !== 1) return null;
+		const mission = asCount(parsed.mission, -1);
+		if (mission < 0) return null;
+		const tutorial = parsed.tutorial === true || mission <= 0;
+		const tower = parsed.tower === true;
+		const phaseRaw = typeof parsed.phase === "string" && LIVE_PHASES.has(parsed.phase) ? parsed.phase : "walk";
+		const enemies = Array.isArray(parsed.enemies) ? parsed.enemies.map((enemy) => ({
+			id: asCount(enemy?.id, 0),
+			t: Math.max(0, Math.min(1.2, asFinite(enemy?.t, 0)))
+		})).filter((enemy) => enemy.id > 0).slice(0, 6) : [];
+		const walkMul = parsed.walkMul === 1.5 || parsed.walkMul === 2.3 ? parsed.walkMul : 1;
+		return {
+			version: 1,
+			mission,
+			tutorial,
+			phase: resumePhase(phaseRaw, tutorial, tower),
+			hearts: Math.min(3, Math.max(0, asCount(parsed.hearts, 3))),
+			score: asCount(parsed.score),
+			wave: Math.min(3, Math.max(1, asCount(parsed.wave, 1))),
+			wavesCleared: Math.min(3, asCount(parsed.wavesCleared)),
+			enemies,
+			tower,
+			walkLeft: resumeWalkLeft(phaseRaw, asFinite(parsed.walkLeft, 1.2)),
+			chain: asCount(parsed.chain),
+			chainFloor: Math.max(1, asCount(parsed.chainFloor, 1)),
+			doubleLeft: asCount(parsed.doubleLeft),
+			ink: asCount(parsed.ink),
+			inkStep: Math.min(2, asCount(parsed.inkStep)),
+			supportLeft: asCount(parsed.supportLeft),
+			walkMul,
+			asked: asCount(parsed.asked),
+			correct: asCount(parsed.correct),
+			leaks: asCount(parsed.leaks),
+			qMs: asCount(parsed.qMs),
+			gameMs: asCount(parsed.gameMs),
+			bursts: asCount(parsed.bursts),
+			beats: asCount(parsed.beats)
+		};
+	} catch {
+		return null;
+	}
+}
+function readPathRun() {
+	try {
+		return parsePathRun(localStorage.getItem(PATH_RUN_KEY));
+	} catch {
+		return null;
+	}
+}
+var bootPathRun;
+/** First read wins so a Strict Mode remount does not treat this session's autosave as a resume. */
+function readBootPathRun() {
+	if (bootPathRun === void 0) bootPathRun = readPathRun();
+	return bootPathRun;
+}
+function forgetBootPathRun() {
+	bootPathRun = void 0;
+}
+function writePathRun(save) {
+	try {
+		localStorage.setItem(PATH_RUN_KEY, JSON.stringify(save));
+	} catch {}
+}
+function clearPathRun() {
+	try {
+		localStorage.removeItem(PATH_RUN_KEY);
+	} catch {}
+}
+function readBestScore() {
+	try {
+		return asCount(localStorage.getItem(PATH_BEST_KEY));
+	} catch {
+		return 0;
+	}
+}
+function writeBestScore(score) {
+	const next = Math.max(readBestScore(), asCount(score));
+	try {
+		localStorage.setItem(PATH_BEST_KEY, String(next));
+	} catch {}
+	return next;
+}
+function towerRangeLabel() {
+	return "Full path";
+}
+function towerDamageLabel(chainFloor) {
+	return `1 doodle · ${100 * Math.max(1, Math.floor(chainFloor) || 1)} x streak`;
+}
+function nextWavePreview(tutorial, wave, phase) {
+	if (tutorial) return "Tutorial";
+	const current = Math.min(3, Math.max(1, Math.floor(wave) || 1));
+	if (phase === "upgrade" || phase === "stamp") {
+		if (current >= 3) return "Last wave cleared";
+		return `Wave ${current + 1} of 3 · 3 doodles`;
+	}
+	return `Wave ${current} of 3 · 3 doodles`;
+}
 function feelFlags(reduce) {
 	if (reduce) return {
 		shake: false,
@@ -7396,9 +7529,42 @@ function spawnWave(at = 0) {
 		}
 	];
 }
-function createSim(mission, walkMul = 1) {
-	const tutorial = mission <= 0;
+function snapshotOf(sim) {
+	const phase = sim.phase === "upgrade" || sim.phase === "gap" || sim.phase === "pop" || sim.phase === "place" || sim.phase === "walk" ? sim.phase : sim.tower ? "walk" : "place";
 	return {
+		version: 1,
+		mission: sim.mission,
+		tutorial: sim.tutorial,
+		phase,
+		hearts: sim.hearts,
+		score: sim.score,
+		wave: sim.wave,
+		wavesCleared: sim.wavesCleared,
+		enemies: sim.enemies.map((enemy) => ({
+			id: enemy.id,
+			t: enemy.t
+		})),
+		tower: sim.tower,
+		walkLeft: sim.walkLeft,
+		chain: sim.chain,
+		chainFloor: sim.chainFloor,
+		doubleLeft: sim.doubleLeft,
+		ink: sim.ink,
+		inkStep: sim.inkStep,
+		supportLeft: sim.supportLeft,
+		walkMul: sim.walkMul,
+		asked: sim.asked,
+		correct: sim.correct,
+		leaks: sim.leaks,
+		qMs: sim.qMs,
+		gameMs: sim.gameMs,
+		bursts: sim.bursts,
+		beats: sim.beats
+	};
+}
+function createSim(mission, walkMul = 1, saved = null) {
+	const tutorial = mission <= 0;
+	const base = {
 		mission,
 		tutorial,
 		phase: tutorial ? "place" : "walk",
@@ -7444,6 +7610,39 @@ function createSim(mission, walkMul = 1) {
 		attempts: [],
 		settled: false,
 		result: "win"
+	};
+	if (!saved || saved.mission !== mission) return base;
+	const phase = saved.phase;
+	return {
+		...base,
+		tutorial: saved.tutorial,
+		phase,
+		hearts: saved.hearts,
+		score: saved.score,
+		wave: saved.wave,
+		wavesCleared: saved.wavesCleared,
+		enemies: saved.enemies.length ? saved.enemies.map((enemy) => ({
+			id: enemy.id,
+			t: enemy.t
+		})) : phase === "walk" && saved.tower ? spawnWave(saved.wave * 10) : [],
+		tower: saved.tower,
+		walkLeft: saved.walkLeft,
+		chain: saved.chain,
+		chainFloor: saved.chainFloor,
+		doubleLeft: saved.doubleLeft,
+		ink: saved.ink,
+		inkStep: saved.inkStep,
+		supportLeft: saved.supportLeft,
+		walkMul: saved.walkMul,
+		asked: saved.asked,
+		correct: saved.correct,
+		leaks: saved.leaks,
+		qMs: saved.qMs,
+		gameMs: saved.gameMs,
+		bursts: saved.bursts,
+		beats: saved.beats,
+		popLeft: phase === "pop" ? pathJuice.placeMs / 1e3 : 0,
+		gapLeft: phase === "gap" ? .2 : 0
 	};
 }
 function summaryOf(sim) {
@@ -8251,13 +8450,21 @@ function PathDefend({ mission, plans, haptics, reduce, walkMul, onWalk, onSettle
 	const fxRef = (0, import_react.useRef)(null);
 	const walkRef = (0, import_react.useRef)(walkMul);
 	walkRef.current = walkMul;
-	const simRef = (0, import_react.useRef)(createSim(mission, walkMul));
+	const simRef = (0, import_react.useRef)(createSim(mission, walkMul, (() => {
+		const saved = readBootPathRun();
+		return saved && saved.mission === mission ? saved : null;
+	})()));
 	const juiceRef = (0, import_react.useRef)(freshJuice());
 	const hapticsRef = (0, import_react.useRef)(haptics);
 	hapticsRef.current = haptics;
 	const serviceRef = (0, import_react.useRef)(createQuestionService(plans.length ? plans : loadBundledPlans(), mulberry32((Date.now() ^ (mission + 1) * 997) >>> 0)));
 	const [tickN, setTick] = (0, import_react.useState)(0);
 	const [more, setMore] = (0, import_react.useState)(false);
+	const [guideOpen, setGuideOpen] = (0, import_react.useState)(() => {
+		const saved = readBootPathRun();
+		return !!(saved && saved.mission === mission);
+	});
+	const [bestScore, setBestScore] = (0, import_react.useState)(() => readBestScore());
 	const [floatText, setFloatText] = (0, import_react.useState)("");
 	const floatAt = (0, import_react.useRef)(0);
 	const floatTextRef = (0, import_react.useRef)("");
@@ -8267,18 +8474,25 @@ function PathDefend({ mission, plans, haptics, reduce, walkMul, onWalk, onSettle
 	const calm = reduce || typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const calmRef = (0, import_react.useRef)(calm);
 	calmRef.current = calm;
+	const pausedRef = (0, import_react.useRef)(paused);
+	pausedRef.current = paused;
 	(0, import_react.useEffect)(() => {
-		simRef.current = createSim(mission, walkRef.current);
+		const saved = readBootPathRun();
+		const resume = saved && saved.mission === mission ? saved : null;
+		simRef.current = createSim(mission, walkRef.current, resume);
 		juiceRef.current = freshJuice();
 		reported.current = false;
 		celebrated.current = false;
 		setMore(false);
+		setGuideOpen(!!resume);
+		setBestScore(readBestScore());
 		setFloatText("");
 		serviceRef.current = createQuestionService(plans.length ? plans : loadBundledPlans(), mulberry32((Date.now() ^ (mission + 1) * 997) >>> 0));
 		setTick((n) => n + 1);
 	}, [mission, reduce]);
+	const frozen = paused || guideOpen;
 	(0, import_react.useEffect)(() => {
-		if (paused) return;
+		if (frozen) return;
 		const pull = () => {
 			const card = serviceRef.current.next("mc") ?? serviceRef.current.next("any");
 			if (card) rememberCard(card);
@@ -8372,12 +8586,62 @@ function PathDefend({ mission, plans, haptics, reduce, walkMul, onWalk, onSettle
 			if (changed || juiceChanged || beatOn) setTick((n) => n + 1);
 		});
 	}, [
-		paused,
+		frozen,
 		mission,
 		reduce
 	]);
+	(0, import_react.useEffect)(() => {
+		const sim = simRef.current;
+		if (sim.phase === "results") {
+			clearPathRun();
+			forgetBootPathRun();
+			setBestScore(writeBestScore(sim.score));
+			return;
+		}
+		writePathRun(snapshotOf(sim));
+	}, [
+		tickN,
+		mission,
+		guideOpen
+	]);
+	(0, import_react.useEffect)(() => {
+		const flush = () => {
+			const sim = simRef.current;
+			if (sim.phase === "results") return;
+			writePathRun(snapshotOf(sim));
+		};
+		const onHide = () => {
+			if (document.visibilityState === "hidden") flush();
+		};
+		window.addEventListener("pagehide", flush);
+		document.addEventListener("visibilitychange", onHide);
+		return () => {
+			window.removeEventListener("pagehide", flush);
+			document.removeEventListener("visibilitychange", onHide);
+		};
+	}, [mission]);
+	(0, import_react.useEffect)(() => {
+		const onKey = (event) => {
+			if (event.key !== "Escape" && event.key !== "p" && event.key !== "P") return;
+			if (pausedRef.current || simRef.current.phase === "results") return;
+			event.preventDefault();
+			setGuideOpen((open) => !open);
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, []);
 	const sim = simRef.current;
 	const juice = juiceRef.current;
+	(0, import_react.useEffect)(() => {
+		const canvas = canvasRef.current;
+		if (canvas && sim.phase !== "results") paint(canvas, sim, juice, calmRef.current);
+	}, [
+		tickN,
+		frozen,
+		mission,
+		sim,
+		juice
+	]);
 	(0, import_react.useEffect)(() => {
 		if (sim.phase === "results" && !reported.current) {
 			reported.current = true;
@@ -8725,11 +8989,15 @@ function PathDefend({ mission, plans, haptics, reduce, walkMul, onWalk, onSettle
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "sq-pd-copy",
 					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+							className: "sq-sr",
+							children: "Side Quest"
+						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "sq-kicker",
 							children: "Score"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "sq-pd-hero",
 							"data-qa": "pd-hero",
 							children: view.score
@@ -8749,6 +9017,11 @@ function PathDefend({ mission, plans, haptics, reduce, walkMul, onWalk, onSettle
 								Math.max(1, view.waves),
 								" cleared"
 							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "sq-num",
+							"data-qa": "pd-best",
+							children: ["Best ", Math.max(bestScore, view.score)]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "sq-pd-seal",
@@ -8803,7 +9076,7 @@ function PathDefend({ mission, plans, haptics, reduce, walkMul, onWalk, onSettle
 	const showSlot = sim.phase === "place";
 	const showCard = sim.phase === "ask" && !!sim.card;
 	const showSkip = sim.tutorial && sim.tower && sim.phase === "walk";
-	const showSpeed = sim.phase !== "why" && sim.phase !== "upgrade" && sim.phase !== "ask" && sim.phase !== "results";
+	const showSpeed = sim.phase !== "why" && sim.phase !== "upgrade" && sim.phase !== "ask";
 	const sparkN = juice.flash === "right" ? juiceCount(pathJuice.sparks, calm) : 0;
 	const offers = upgradeOffers(sim.hearts, sim.inkStep);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
@@ -8923,6 +9196,10 @@ function PathDefend({ mission, plans, haptics, reduce, walkMul, onWalk, onSettle
 				"data-qa": "pd-wave-clear",
 				children: "Wave clear"
 			}) : null,
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "sq-sr",
+				children: "Side Quest"
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "sq-pd-hud",
 				"data-qa": "pd-hud",
@@ -9050,6 +9327,72 @@ function PathDefend({ mission, plans, haptics, reduce, walkMul, onWalk, onSettle
 				"data-qa": "pd-walk-speed",
 				"aria-hidden": "true",
 				children: speedLabel(sim.walkMul)
+			}) : null,
+			guideOpen ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				className: "sq-pd-pause sq-press",
+				"data-qa": "pd-pause",
+				"aria-label": "Pause and tower guide",
+				"aria-expanded": false,
+				onClick: () => setGuideOpen(true),
+				children: "Pause"
+			}),
+			guideOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "sq-pd-guide",
+				"data-qa": "pd-guide",
+				role: "dialog",
+				"aria-modal": "true",
+				"aria-labelledby": "sq-pd-guide-title",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "sq-pd-guide-card",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							id: "sq-pd-guide-title",
+							children: "Pause"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "sq-pd-guide-kicker",
+							children: "Tower Guide"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dl", {
+							className: "sq-pd-guide-stats",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", { children: "Range" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+									className: "sq-num",
+									children: towerRangeLabel()
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", { children: "Damage" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+									className: "sq-num",
+									children: towerDamageLabel(sim.chainFloor)
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", { children: "Next wave" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+									className: "sq-num",
+									children: nextWavePreview(sim.tutorial, sim.wave, sim.phase)
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", { children: "Best" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+									className: "sq-num",
+									children: bestScore
+								})] })
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "A correct answer stops the lead doodle. A miss lets one through." }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							className: "sq-gold sq-press",
+							"data-qa": "pd-resume",
+							autoFocus: true,
+							onClick: () => setGuideOpen(false),
+							children: "Resume"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							className: "sq-mini sq-press",
+							"data-qa": "pd-guide-quit",
+							onClick: onQuit,
+							children: "Quit"
+						})
+					]
+				})
 			}) : null,
 			sim.phase === "why" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "sq-pd-strip",
@@ -11602,11 +11945,19 @@ function GameApp() {
 	const [tab, setTab] = (0, import_react.useState)("hub");
 	const [coreClears, setCoreClears] = (0, import_react.useState)(() => readCoreClears());
 	const [walkMul, setWalkMul] = (0, import_react.useState)(() => readWalkMul());
-	const [screen, setScreen] = (0, import_react.useState)(() => readCoreClears() === 0 ? {
-		name: "defend",
-		mission: 0,
-		nonce: 1
-	} : { name: "hub" });
+	const [screen, setScreen] = (0, import_react.useState)(() => {
+		const saved = readBootPathRun();
+		if (saved) return {
+			name: "defend",
+			mission: saved.mission,
+			nonce: 1
+		};
+		return readCoreClears() === 0 ? {
+			name: "defend",
+			mission: 0,
+			nonce: 1
+		} : { name: "hub" };
+	});
 	const [stack, setStack] = (0, import_react.useState)([]);
 	const [toast, setToast] = (0, import_react.useState)(null);
 	const [quitSignal, setQuitSignal] = (0, import_react.useState)(0);
@@ -12367,6 +12718,8 @@ function GameApp() {
 		if (upcoming) launch(upcoming, id, "tile");
 	}
 	function quitDefend() {
+		clearPathRun();
+		forgetBootPathRun();
 		if (readCoreClears() >= 1) setScreen({ name: "hub" });
 		else setScreen({
 			name: "defend",
@@ -12398,6 +12751,9 @@ function GameApp() {
 		});
 	}
 	function settleDefend(summary) {
+		clearPathRun();
+		forgetBootPathRun();
+		writeBestScore(summary.score);
 		if (summary.mission > 0 && summary.result === "win") {
 			const next = readCoreClears() + 1;
 			writeCoreClears(next);
@@ -12511,7 +12867,7 @@ function GameApp() {
 			alt: "",
 			width: 168,
 			height: 168
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 			className: "sq-wordmark",
 			children: "Side Quest"
 		})]
@@ -12594,6 +12950,11 @@ function GameApp() {
 									coreClears + 1,
 									" ready"
 								]
+							}) : null,
+							readBestScore() > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "sq-num",
+								"data-qa": "best-score",
+								children: ["Best ", readBestScore()]
 							}) : null,
 							coreClears >= 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 								className: "sq-arcade-still",

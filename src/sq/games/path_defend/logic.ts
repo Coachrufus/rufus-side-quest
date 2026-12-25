@@ -223,3 +223,183 @@ export function overlayOrder(kind: "miss" | "correct", continues: boolean): stri
   if (kind === "miss") return continues ? ["slip", "why", "stamp", "upgrade", "walk"] : ["slip", "why", "results"];
   return continues ? ["hit", "stamp", "upgrade", "walk"] : ["hit", "stamp", "results"];
 }
+
+export const PATH_RUN_KEY = "sq.v1.ui.pathRun";
+export const PATH_BEST_KEY = "sq.v1.ui.pathBest";
+export const PATH_RUN_VERSION = 1;
+
+export type PathSavePhase = "place" | "pop" | "walk" | "upgrade" | "gap";
+
+export interface PathRunSave {
+  version: 1;
+  mission: number;
+  tutorial: boolean;
+  phase: PathSavePhase;
+  hearts: number;
+  score: number;
+  wave: number;
+  wavesCleared: number;
+  enemies: { id: number; t: number }[];
+  tower: boolean;
+  walkLeft: number;
+  chain: number;
+  chainFloor: number;
+  doubleLeft: number;
+  ink: number;
+  inkStep: number;
+  supportLeft: number;
+  walkMul: 1 | 1.5 | 2.3;
+  asked: number;
+  correct: number;
+  leaks: number;
+  qMs: number;
+  gameMs: number;
+  bursts: number;
+  beats: number;
+}
+
+const LIVE_PHASES = new Set(["place", "pop", "walk", "ask", "slip", "hit", "why", "stamp", "upgrade", "gap"]);
+
+function asFinite(value: unknown, fallback: number): number {
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function asCount(value: unknown, fallback = 0): number {
+  return Math.max(0, Math.floor(asFinite(value, fallback)));
+}
+
+/** Mid-question and juice phases resume on the walk so a phone session does not lose the wave. */
+export function resumePhase(phase: string, tutorial: boolean, tower: boolean): PathSavePhase {
+  if (phase === "upgrade" || phase === "gap" || phase === "pop" || phase === "place") return phase;
+  if (phase === "walk") return "walk";
+  if (!tower) return tutorial ? "place" : "walk";
+  return "walk";
+}
+
+export function resumeWalkLeft(phase: string, walkLeft: number): number {
+  if (phase === "ask" || phase === "why" || phase === "slip" || phase === "hit" || phase === "stamp") return 1.2;
+  return Math.max(0.2, asFinite(walkLeft, 1.2));
+}
+
+export function parsePathRun(raw: string | null | undefined): PathRunSave | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<PathRunSave> | null;
+    if (!parsed || parsed.version !== PATH_RUN_VERSION) return null;
+    const mission = asCount(parsed.mission, -1);
+    if (mission < 0) return null;
+    const tutorial = parsed.tutorial === true || mission <= 0;
+    const tower = parsed.tower === true;
+    const phaseRaw = typeof parsed.phase === "string" && LIVE_PHASES.has(parsed.phase) ? parsed.phase : "walk";
+    const enemies = Array.isArray(parsed.enemies)
+      ? parsed.enemies
+          .map((enemy) => ({ id: asCount(enemy?.id, 0), t: Math.max(0, Math.min(1.2, asFinite(enemy?.t, 0))) }))
+          .filter((enemy) => enemy.id > 0)
+          .slice(0, 6)
+      : [];
+    const walkMul = parsed.walkMul === 1.5 || parsed.walkMul === 2.3 ? parsed.walkMul : 1;
+    return {
+      version: 1,
+      mission,
+      tutorial,
+      phase: resumePhase(phaseRaw, tutorial, tower),
+      hearts: Math.min(3, Math.max(0, asCount(parsed.hearts, 3))),
+      score: asCount(parsed.score),
+      wave: Math.min(3, Math.max(1, asCount(parsed.wave, 1))),
+      wavesCleared: Math.min(3, asCount(parsed.wavesCleared)),
+      enemies,
+      tower,
+      walkLeft: resumeWalkLeft(phaseRaw, asFinite(parsed.walkLeft, 1.2)),
+      chain: asCount(parsed.chain),
+      chainFloor: Math.max(1, asCount(parsed.chainFloor, 1)),
+      doubleLeft: asCount(parsed.doubleLeft),
+      ink: asCount(parsed.ink),
+      inkStep: Math.min(INK_STEP_MAX, asCount(parsed.inkStep)),
+      supportLeft: asCount(parsed.supportLeft),
+      walkMul,
+      asked: asCount(parsed.asked),
+      correct: asCount(parsed.correct),
+      leaks: asCount(parsed.leaks),
+      qMs: asCount(parsed.qMs),
+      gameMs: asCount(parsed.gameMs),
+      bursts: asCount(parsed.bursts),
+      beats: asCount(parsed.beats),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function readPathRun(): PathRunSave | null {
+  try {
+    return parsePathRun(localStorage.getItem(PATH_RUN_KEY));
+  } catch {
+    return null;
+  }
+}
+
+let bootPathRun: PathRunSave | null | undefined;
+
+/** First read wins so a Strict Mode remount does not treat this session's autosave as a resume. */
+export function readBootPathRun(): PathRunSave | null {
+  if (bootPathRun === undefined) bootPathRun = readPathRun();
+  return bootPathRun;
+}
+
+export function forgetBootPathRun(): void {
+  bootPathRun = undefined;
+}
+
+export function writePathRun(save: PathRunSave): void {
+  try {
+    localStorage.setItem(PATH_RUN_KEY, JSON.stringify(save));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function clearPathRun(): void {
+  try {
+    localStorage.removeItem(PATH_RUN_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function readBestScore(): number {
+  try {
+    return asCount(localStorage.getItem(PATH_BEST_KEY));
+  } catch {
+    return 0;
+  }
+}
+
+export function writeBestScore(score: number): number {
+  const next = Math.max(readBestScore(), asCount(score));
+  try {
+    localStorage.setItem(PATH_BEST_KEY, String(next));
+  } catch {
+    /* storage unavailable */
+  }
+  return next;
+}
+
+export function towerRangeLabel(): string {
+  return "Full path";
+}
+
+export function towerDamageLabel(chainFloor: number): string {
+  const streak = Math.max(1, Math.floor(chainFloor) || 1);
+  return `1 doodle · ${100 * streak} x streak`;
+}
+
+export function nextWavePreview(tutorial: boolean, wave: number, phase: string): string {
+  if (tutorial) return "Tutorial";
+  const current = Math.min(3, Math.max(1, Math.floor(wave) || 1));
+  if (phase === "upgrade" || phase === "stamp") {
+    if (current >= 3) return "Last wave cleared";
+    return `Wave ${current + 1} of 3 · 3 doodles`;
+  }
+  return `Wave ${current} of 3 · 3 doodles`;
+}
