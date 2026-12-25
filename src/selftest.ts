@@ -30,7 +30,7 @@ import { beatsFollowBursts, botPace, burstSizes, paceScript, paceShare, routeTyp
 import { PACK_INDEX, PACK_SOURCES } from "./sq/content/packs/index.ts";
 import { CONTENT_SEEN, createQuestionService, loadBundledPlans, rememberCard } from "./sq/content/questions.ts";
 import { GAMES, arcadeListing, gameById, paceContext } from "./sq/games/registry.ts";
-import { capBits, cycleWalkMul, grantUpgrade, heartsAfterMiss, inkCost, inkFromAnswer, INK_STEP_MAX, juiceCount, nextChain, overlayOrder, parseWalkMul, pathBeatSeconds, pathMedal, pathWhySeconds, pathJuice, popScore, runContinues, scoreLabel, seededPathPace, shakePx, streakFloat, upgradeOffers, walkMs } from "./sq/games/path_defend/logic.ts";
+import { capBits, cycleWalkMul, grantUpgrade, heartsAfterMiss, inkCost, inkFromAnswer, INK_STEP_MAX, juiceCount, nextChain, nextWavePreview, overlayOrder, parsePathRun, parseWalkMul, pathBeatSeconds, pathMedal, pathWhySeconds, pathJuice, popScore, resumePhase, runContinues, scoreLabel, seededPathPace, shakePx, streakFloat, towerDamageLabel, towerRangeLabel, upgradeOffers, walkMs } from "./sq/games/path_defend/logic.ts";
 import { batteryStart, chargeDelta, sageAssist, ultEffect, ultName, ultVisible, gearEffectLine, gearPlates } from "./game/hero/ults.ts";
 import { dropMedal, holdMedal, medalName, nextMedalGap, pbChip, readMedals, replayLabel, writeMedal, MEDAL_KEY } from "./game/medals.ts";
 import { PAIRS, pairOk, rootCss } from "./ui/theme.ts";
@@ -775,9 +775,9 @@ expect(
     noticesFor([{ plan_id: "camp", plan_version: 1 }], [{ plan_id: "camp", plan_version: 2, plan: { title: "Camp" } }])[0]?.kind === "updated",
 );
 const sw = readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
-expect("the service worker precaches the first visit", sw.includes("sq-20261202-gbmove") && sw.includes('const CACHE = "sidequest-" + BUILD_ID') && sw.includes("cache.addAll") && sw.includes("/plans/how-engines-work.v1.sq.json") && sw.includes('req.method !== "GET"') && sw.includes("url.origin !== self.location.origin") && sw.includes('req.mode === "navigate"') && sw.includes('cache.match("/")'));
+expect("the service worker precaches the first visit", sw.includes("sq-20261225-a11y") && sw.includes('const CACHE = "sidequest-" + BUILD_ID') && sw.includes("cache.addAll") && sw.includes("/plans/how-engines-work.v1.sq.json") && sw.includes('req.method !== "GET"') && sw.includes("url.origin !== self.location.origin") && sw.includes('req.mode === "navigate"') && sw.includes('cache.match("/")'));
 const buildId = readFileSync(new URL("./sq/build.ts", import.meta.url), "utf8");
-expect("build id is gbmove", buildId.includes("sq-20261202-gbmove"));
+expect("build id is a11y", buildId.includes("sq-20261225-a11y"));
 const cloudSrc = readFileSync(new URL("./sq/ui/Cloud.tsx", import.meta.url), "utf8");
 const gameSrc = readFileSync(new URL("./sq/ui/GameApp.tsx", import.meta.url), "utf8");
 const holdSrc = readFileSync(new URL("./sq/ui/HoldLine.tsx", import.meta.url), "utf8");
@@ -791,6 +791,11 @@ expect("ralph_t-2 is a valid username", checkName("ralph_t-2") === "");
 expect("a 2 character username is refused", checkName("ab") === NAME_MSG);
 expect("a 25 character username is refused", checkName("a".repeat(25)) === NAME_MSG);
 expect("cloud screen says it is ready", cloudSrc.includes("Side Quest Cloud ready"));
+expect("splash uses a Side Quest heading", gameSrc.includes('<h1 className="sq-wordmark">Side Quest</h1>'));
+const rootSrc = readFileSync(new URL("./routes/__root.tsx", import.meta.url), "utf8");
+const vercelSrc = readFileSync(new URL("../vercel.json", import.meta.url), "utf8");
+expect("noindex stays on the document", rootSrc.includes('name: "robots"') && rootSrc.includes("noindex"));
+expect("security headers are declared", vercelSrc.includes("X-Content-Type-Options") && vercelSrc.includes("Referrer-Policy") && vercelSrc.includes("nosniff"));
 expect("the server link stays inside advanced", cloudSrc.includes("Advanced: Server link") && cloudSrc.includes("Reset to default") && cloudSrc.includes("{advanced ?"));
 expect("settings keeps the danger zone and cloud does not", gameSrc.includes("Danger zone") && !cloudSrc.includes("Danger zone") && gameSrc.includes("onCloud"));
 expect("confirm pin blocks a mismatch before the network", cloudSrc.includes("Confirm PIN") && cloudSrc.includes("Those PINs do not match."));
@@ -1101,7 +1106,23 @@ expect(
     css.includes("sq-pd-strip") &&
     css.includes("sq-pd-continue") &&
     css.includes("sq-pd-speed") &&
+    css.includes("font-size: 13px") &&
+    css.includes(":focus-visible") &&
+    css.includes("sq-pd-guide") &&
     css.includes("max-height: 72px"),
+);
+expect(
+  "path saves resume mid-wave and the tower guide stays numeric",
+  resumePhase("ask", false, true) === "walk" &&
+    resumePhase("place", true, false) === "place" &&
+    towerRangeLabel() === "Full path" &&
+    towerDamageLabel(1) === "1 doodle · 100 x streak" &&
+    nextWavePreview(true, 1, "place") === "Tutorial" &&
+    nextWavePreview(false, 1, "walk") === "Wave 1 of 3 · 3 doodles" &&
+    nextWavePreview(false, 1, "upgrade") === "Wave 2 of 3 · 3 doodles" &&
+    parsePathRun("{") === null &&
+    parsePathRun(JSON.stringify({ version: 1, mission: 1, tutorial: false, phase: "ask", hearts: 2, score: 200, wave: 2, wavesCleared: 1, enemies: [{ id: 21, t: 0.4 }], tower: true, walkLeft: 0.1, chain: 1, chainFloor: 1, doubleLeft: 0, ink: 5, inkStep: 1, supportLeft: 0, walkMul: 1, asked: 1, correct: 1, leaks: 0, qMs: 10, gameMs: 20, bursts: 1, beats: 2 }))?.phase === "walk" &&
+    parsePathRun(JSON.stringify({ version: 1, mission: 1, phase: "walk", hearts: 2, score: 200, wave: 2, tower: true, enemies: [{ id: 21, t: 0.4 }] }))?.score === 200,
 );
 const pathSrc = readFileSync(new URL("./sq/games/path_defend/PathDefend.tsx", import.meta.url), "utf8");
 const freshOffers = upgradeOffers(3, 0);
@@ -1151,6 +1172,10 @@ expect(
     pathSrc.includes('data-qa="pd-sign"') &&
     pathSrc.includes('data-qa="pd-upgrade"') &&
     pathSrc.includes('data-qa="pd-bank"') &&
+    pathSrc.includes('data-qa="pd-pause"') &&
+    pathSrc.includes('data-qa="pd-guide"') &&
+    pathSrc.includes(">Side Quest</h1>") &&
+    pathSrc.includes("towerRangeLabel") &&
     pathSrc.includes("sq-pd-tuft") &&
     pathSrc.includes("sq-pd-rock") &&
     css.includes("sq-pd-sway") &&

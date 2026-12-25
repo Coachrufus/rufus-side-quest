@@ -8,7 +8,7 @@ import { QuestionPanel } from "../../ui/questions.tsx";
 import { startFrameLoop } from "../../../game/kit/feel.ts";
 import { medalName } from "../../../game/medals.ts";
 import { cue, feel } from "../../audio.ts";
-import { capBits, cycleWalkMul, grantUpgrade, heartsAfterMiss, inkFromAnswer, juiceCount, nextChain, pathJuice, pathMedal, popScore, runContinues, scoreLabel, shakePx, speedLabel, streakFloat, upgradeOffers, walkMs, writeWalkMul, type UpgradeId } from "./logic.ts";
+import { capBits, clearPathRun, cycleWalkMul, forgetBootPathRun, grantUpgrade, heartsAfterMiss, inkFromAnswer, juiceCount, nextChain, nextWavePreview, pathJuice, pathMedal, popScore, readBestScore, readBootPathRun, runContinues, scoreLabel, shakePx, speedLabel, streakFloat, towerDamageLabel, towerRangeLabel, upgradeOffers, walkMs, writeBestScore, writePathRun, writeWalkMul, type PathRunSave, type UpgradeId } from "./logic.ts";
 
 export interface DefendSummary {
   mission: number;
@@ -89,9 +89,40 @@ function spawnWave(at = 0): Enemy[] {
   ];
 }
 
-function createSim(mission: number, walkMul: 1 | 1.5 | 2.3 = 1): Sim {
-  const tutorial = mission <= 0;
+function snapshotOf(sim: Sim): PathRunSave {
+  const phase = sim.phase === "upgrade" || sim.phase === "gap" || sim.phase === "pop" || sim.phase === "place" || sim.phase === "walk" ? sim.phase : sim.tower ? "walk" : "place";
   return {
+    version: 1,
+    mission: sim.mission,
+    tutorial: sim.tutorial,
+    phase,
+    hearts: sim.hearts,
+    score: sim.score,
+    wave: sim.wave,
+    wavesCleared: sim.wavesCleared,
+    enemies: sim.enemies.map((enemy) => ({ id: enemy.id, t: enemy.t })),
+    tower: sim.tower,
+    walkLeft: sim.walkLeft,
+    chain: sim.chain,
+    chainFloor: sim.chainFloor,
+    doubleLeft: sim.doubleLeft,
+    ink: sim.ink,
+    inkStep: sim.inkStep,
+    supportLeft: sim.supportLeft,
+    walkMul: sim.walkMul,
+    asked: sim.asked,
+    correct: sim.correct,
+    leaks: sim.leaks,
+    qMs: sim.qMs,
+    gameMs: sim.gameMs,
+    bursts: sim.bursts,
+    beats: sim.beats,
+  };
+}
+
+function createSim(mission: number, walkMul: 1 | 1.5 | 2.3 = 1, saved: PathRunSave | null = null): Sim {
+  const tutorial = mission <= 0;
+  const base: Sim = {
     mission,
     tutorial,
     phase: tutorial ? "place" : "walk",
@@ -137,6 +168,36 @@ function createSim(mission: number, walkMul: 1 | 1.5 | 2.3 = 1): Sim {
     attempts: [],
     settled: false,
     result: "win",
+  };
+  if (!saved || saved.mission !== mission) return base;
+  const phase = saved.phase;
+  return {
+    ...base,
+    tutorial: saved.tutorial,
+    phase,
+    hearts: saved.hearts,
+    score: saved.score,
+    wave: saved.wave,
+    wavesCleared: saved.wavesCleared,
+    enemies: saved.enemies.length ? saved.enemies.map((enemy) => ({ id: enemy.id, t: enemy.t })) : phase === "walk" && saved.tower ? spawnWave(saved.wave * 10) : [],
+    tower: saved.tower,
+    walkLeft: saved.walkLeft,
+    chain: saved.chain,
+    chainFloor: saved.chainFloor,
+    doubleLeft: saved.doubleLeft,
+    ink: saved.ink,
+    inkStep: saved.inkStep,
+    supportLeft: saved.supportLeft,
+    walkMul: saved.walkMul,
+    asked: saved.asked,
+    correct: saved.correct,
+    leaks: saved.leaks,
+    qMs: saved.qMs,
+    gameMs: saved.gameMs,
+    bursts: saved.bursts,
+    beats: saved.beats,
+    popLeft: phase === "pop" ? pathJuice.placeMs / 1000 : 0,
+    gapLeft: phase === "gap" ? 0.2 : 0,
   };
 }
 
@@ -1048,13 +1109,21 @@ export function PathDefend({
   const fxRef = useRef<HTMLCanvasElement | null>(null);
   const walkRef = useRef(walkMul);
   walkRef.current = walkMul;
-  const simRef = useRef<Sim>(createSim(mission, walkMul));
+  const simRef = useRef<Sim>(createSim(mission, walkMul, (() => {
+    const saved = readBootPathRun();
+    return saved && saved.mission === mission ? saved : null;
+  })()));
   const juiceRef = useRef<Juice>(freshJuice());
   const hapticsRef = useRef(haptics);
   hapticsRef.current = haptics;
   const serviceRef = useRef(createQuestionService(plans.length ? plans : loadBundledPlans(), mulberry32((Date.now() ^ (mission + 1) * 997) >>> 0)));
   const [tickN, setTick] = useState(0);
   const [more, setMore] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(() => {
+    const saved = readBootPathRun();
+    return !!(saved && saved.mission === mission);
+  });
+  const [bestScore, setBestScore] = useState(() => readBestScore());
   const [floatText, setFloatText] = useState("");
   const floatAt = useRef(0);
   const floatTextRef = useRef("");
@@ -1064,20 +1133,28 @@ export function PathDefend({
   const calm = reduce || (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const calmRef = useRef(calm);
   calmRef.current = calm;
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
 
   useEffect(() => {
-    simRef.current = createSim(mission, walkRef.current);
+    const saved = readBootPathRun();
+    const resume = saved && saved.mission === mission ? saved : null;
+    simRef.current = createSim(mission, walkRef.current, resume);
     juiceRef.current = freshJuice();
     reported.current = false;
     celebrated.current = false;
     setMore(false);
+    setGuideOpen(!!resume);
+    setBestScore(readBestScore());
     setFloatText("");
     serviceRef.current = createQuestionService(plans.length ? plans : loadBundledPlans(), mulberry32((Date.now() ^ (mission + 1) * 997) >>> 0));
     setTick((n) => n + 1);
   }, [mission, reduce]);
 
+  const frozen = paused || guideOpen;
+
   useEffect(() => {
-    if (paused) return;
+    if (frozen) return;
     const pull = () => {
       const card = serviceRef.current.next("mc") ?? serviceRef.current.next("any");
       if (card) rememberCard(card);
@@ -1162,10 +1239,53 @@ export function PathDefend({
       if (changed || juiceChanged || beatOn) setTick((n) => n + 1);
     });
     return stop;
-  }, [paused, mission, reduce]);
+  }, [frozen, mission, reduce]);
+
+  useEffect(() => {
+    const sim = simRef.current;
+    if (sim.phase === "results") {
+      clearPathRun();
+      forgetBootPathRun();
+      setBestScore(writeBestScore(sim.score));
+      return;
+    }
+    writePathRun(snapshotOf(sim));
+  }, [tickN, mission, guideOpen]);
+
+  useEffect(() => {
+    const flush = () => {
+      const sim = simRef.current;
+      if (sim.phase === "results") return;
+      writePathRun(snapshotOf(sim));
+    };
+    const onHide = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onHide);
+    };
+  }, [mission]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" && event.key !== "p" && event.key !== "P") return;
+      if (pausedRef.current || simRef.current.phase === "results") return;
+      event.preventDefault();
+      setGuideOpen((open) => !open);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const sim = simRef.current;
   const juice = juiceRef.current;
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (canvas && sim.phase !== "results") paint(canvas, sim, juice, calmRef.current);
+  }, [tickN, frozen, mission, sim, juice]);
   useEffect(() => {
     if (sim.phase === "results" && !reported.current) {
       reported.current = true;
@@ -1414,10 +1534,12 @@ export function PathDefend({
           ) : null}
         </div>
         <div className="sq-pd-copy">
+          <h1 className="sq-sr">Side Quest</h1>
           <p className="sq-kicker">Score</p>
-          <h1 className="sq-pd-hero" data-qa="pd-hero">{view.score}</h1>
+          <p className="sq-pd-hero" data-qa="pd-hero">{view.score}</p>
           <p data-qa="pd-hearts-left">Hearts {view.hearts} left</p>
           <p data-qa="pd-wave-cleared">Wave {Math.max(1, view.waves)} cleared</p>
+          <p className="sq-num" data-qa="pd-best">Best {Math.max(bestScore, view.score)}</p>
           <p className="sq-pd-seal" data-qa="pd-medal" data-stamp={calm ? "fade" : "flip"}>{medal}</p>
           <p className="sq-pd-gain" data-qa="pd-gain" data-float={calm ? "fade" : "up"}>{view.result === "win" ? "+8 coins · +12 xp" : "+2 coins · +4 xp"}</p>
           {more ? (
@@ -1440,7 +1562,7 @@ export function PathDefend({
   const showSlot = sim.phase === "place";
   const showCard = sim.phase === "ask" && !!sim.card;
   const showSkip = sim.tutorial && sim.tower && sim.phase === "walk";
-  const showSpeed = sim.phase !== "why" && sim.phase !== "upgrade" && sim.phase !== "ask" && sim.phase !== "results";
+  const showSpeed = sim.phase !== "why" && sim.phase !== "upgrade" && sim.phase !== "ask";
   const sparkN = juice.flash === "right" ? juiceCount(pathJuice.sparks, calm) : 0;
   const offers = upgradeOffers(sim.hearts, sim.inkStep);
 
@@ -1486,6 +1608,7 @@ export function PathDefend({
       </div>
       <canvas ref={fxRef} className="sq-pd-fx" data-qa="pd-fx" />
       {juice.waveLeft > 0 && sim.phase === "stamp" ? <p className="sq-pd-wave" data-qa="pd-wave-clear">Wave clear</p> : null}
+      <h1 className="sq-sr">Side Quest</h1>
       <div className="sq-pd-hud" data-qa="pd-hud">
         <span data-qa="pd-hearts" className={juice.heartLeft > 0 ? "sq-pd-heart is-hit" : "sq-pd-heart"}>Hearts {sim.hearts}</span>
         <span data-qa="pd-wave">Wave {sim.wave}/3</span>
@@ -1526,6 +1649,57 @@ export function PathDefend({
         </button>
       ) : sim.phase === "why" ? (
         <span className="sq-pd-speed is-held" data-qa="pd-walk-speed" aria-hidden="true">{speedLabel(sim.walkMul)}</span>
+      ) : null}
+      {guideOpen ? null : (
+        <button
+          type="button"
+          className="sq-pd-pause sq-press"
+          data-qa="pd-pause"
+          aria-label="Pause and tower guide"
+          aria-expanded={false}
+          onClick={() => setGuideOpen(true)}
+        >
+          Pause
+        </button>
+      )}
+      {guideOpen ? (
+        <div className="sq-pd-guide" data-qa="pd-guide" role="dialog" aria-modal="true" aria-labelledby="sq-pd-guide-title">
+          <div className="sq-pd-guide-card">
+            <h2 id="sq-pd-guide-title">Pause</h2>
+            <p className="sq-pd-guide-kicker">Tower Guide</p>
+            <dl className="sq-pd-guide-stats">
+              <div>
+                <dt>Range</dt>
+                <dd className="sq-num">{towerRangeLabel()}</dd>
+              </div>
+              <div>
+                <dt>Damage</dt>
+                <dd className="sq-num">{towerDamageLabel(sim.chainFloor)}</dd>
+              </div>
+              <div>
+                <dt>Next wave</dt>
+                <dd className="sq-num">{nextWavePreview(sim.tutorial, sim.wave, sim.phase)}</dd>
+              </div>
+              <div>
+                <dt>Best</dt>
+                <dd className="sq-num">{bestScore}</dd>
+              </div>
+            </dl>
+            <p>A correct answer stops the lead doodle. A miss lets one through.</p>
+            <button
+              type="button"
+              className="sq-gold sq-press"
+              data-qa="pd-resume"
+              autoFocus
+              onClick={() => setGuideOpen(false)}
+            >
+              Resume
+            </button>
+            <button type="button" className="sq-mini sq-press" data-qa="pd-guide-quit" onClick={onQuit}>
+              Quit
+            </button>
+          </div>
+        </div>
       ) : null}
       {sim.phase === "why" ? (
         <div className="sq-pd-strip" data-qa="pd-why">
